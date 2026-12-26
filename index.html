@@ -311,6 +311,14 @@ body.setup main{padding-left:22px;padding-right:22px;padding-bottom:0;max-width:
 .plg .girl{height:min(46dvh,430px);margin:0 auto}.dn9{gap:18px}.dn9 .b{justify-self:center}#play :focus-visible{outline-color:#D3E635}
 .calm *,.calm *::before,.calm *::after{animation:none!important}
 .calm .bf1{transform:translate(140px,24px)}.calm .bf2{transform:translate(250px,40px) scale(.7)}@media(prefers-reduced-motion:reduce){.bf1{transform:translate(140px,24px)}.bf2{transform:translate(250px,40px) scale(.7)}}
+
+.kg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px;margin-top:16px}.kd{background:var(--tint);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:4px}.kd h3{font-size:19px;line-height:1.25;margin-bottom:6px;text-wrap:balance}.kd .fi{padding:4px 0}.kd .fi .kg{font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}.kd .fi>b{font-size:21px}.kt{border-top:1px solid #251a3618;margin-top:auto;padding:12px 0 6px}.kt .num{font-size:38px}.kt small{display:block;color:var(--soft);margin-top:4px}.kd .row{margin-top:10px}.kgone{opacity:.85}.kclr{text-decoration:underline;min-height:44px;padding:0 6px;color:inherit}
+
+.ckb{font-size:clamp(30px,6.6vw,42px);line-height:1.08;margin:8px 0;text-wrap:balance}.ckd{margin-top:16px}.ckd summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.ckd h3{margin:18px 0 6px;font-size:17px}.ckr{display:flex;align-items:center;gap:12px;border-radius:17px;padding:3px 8px 3px 12px}.ckr.on{background:#d3e63555}.ckr button{flex:1;display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:50px;min-width:0}.ckr time{font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}.ckr small{display:block;color:var(--soft)}.ckr .tk:checked+button span{color:var(--soft)}.ckc{margin-top:18px;background:var(--tint)}
+.ck3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:4px 26px;align-items:start}
+.mks{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px 26px}.mks li{counter-increment:m;display:flex;gap:14px;align-items:center;min-height:44px;line-height:1.35}.mks li::before{content:counter(m);flex:none;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:600}.mrow:disabled{opacity:.55}
+.truth{background:linear-gradient(100deg,#fff7ec,#f3eafb);padding:14px 18px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;min-height:0}.truth .it{font-size:clamp(20px,4.6vw,25px);line-height:1.2;text-wrap:balance}.truth .row{flex:none;flex-wrap:nowrap;gap:8px}@media(max-width:480px){.truth .b{font-size:0;gap:0;width:44px;padding:0;justify-content:center}}
+#me details summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}#me details .list{padding-top:8px}
 </style>
 </head>
 <body>
@@ -508,7 +516,7 @@ function workout(p,k){
   return c[d%c.length]+', '+(d===5?40:30)+' min';
 }
 function tasks(k){
-  const p=P(),c=calc(p),w=windowOf(p),t=[];
+  const p=P(),c=calc(p),w=winOn(k),t=[];
   t.push(['water',c.water?'Drink '+c.water+' L water':"Water: your doctor's amount",'Water']);
   t.push(['steps','Walk '+num(stepsOn(p,k))+' steps','Steps']);
   if(w)t.push(['fast','Eat only '+clock(w.s)+' to '+clock(w.e),'Fasting '+p.fast]);
@@ -590,35 +598,25 @@ function dayLine(k){
   return a+' '+(w&&w[1]>.2?`${w[0]} ${w[0]==='Steps'?'are':'is'} behind.`:'Right on pace.');
 }
 const hello=()=>{const h=new Date().getHours();return h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
-function fastState(){const w=windowOf(P());if(!w)return null;const n=new Date(),m=n.getHours()*60+n.getMinutes()+n.getSeconds()/60,r=(m-w.s+1440)%1440,open=r<w.h*60;return{w,m,open,left:open?w.h*60-r:1440-r}}
 const cdText=l=>{const s=Math.max(0,Math.round(l*60));return Math.floor(s/3600)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
-function fastCard(cls){
-  const f=fastState(),p=P();if(!f)return`<section class="c te dk ${cls}"><div class="sp"><h2>Fasting</h2>${ic('clock')}</div><p class="it" style="font-size:32px;margin:auto 0 8px">Regular meals, no clock.</p><p class="soft">You chose no fasting. Change it in your plan.</p></section>`;
-  const a=((f.w.s%1440)+1440)%1440/14.4,l=f.w.h/.24,seg=(x,w)=>`<i style="position:absolute;top:0;bottom:0;left:${x}%;width:${w}%;background:var(--lime);border-radius:9px"></i>`;
-  return`<section class="c te dk ${cls}"><div class="sp"><h2 id="fst">${f.open?'Eating window is open':'Fasting now'}</h2><span class="pill">${p.fast}</span></div>
-  <div style="margin:auto 0;padding:12px 0 18px"><div class="num cd" id="fcd">${cdText(f.left)}</div><p class="it" id="fsb" style="font-size:22px;margin-top:8px">${f.open?'until it closes':'until your next meal'}</p></div>
-  <div style="position:relative;height:12px;border-radius:9px;background:#ffffff24">${a+l>100?seg(a,100-a)+seg(0,a+l-100):seg(a,l)}<b id="fnw" style="position:absolute;top:-5px;width:3px;height:22px;border-radius:3px;background:#fff;left:calc(${f.m/14.4}% - 1px)"></b></div>
-  <div class="sp soft" style="margin-top:12px"><span>Eat from ${clock(f.w.s)}</span><span>to ${clock(f.w.e)}</span></div><p class="soft" style="margin-top:12px">Shaky, faint or confused? Eat now, then speak to your doctor.</p></section>`;
-}
 function tick1(){
-  const e=$('#fcd');if(e){const f=fastState();if(f){e.textContent=cdText(f.left);$('#fst').textContent=f.open?'Eating window is open':'Fasting now';$('#fsb').textContent=f.open?'until it closes':'until your next meal';$('#fnw').style.left=`calc(${f.m/14.4}% - 1px)`}}
+  const e=$('#fcd');if(e){const f=fastState();if(f){e.textContent=cdText(f.left);$('#fst').textContent=fsT(f);$('#fsb').textContent=f.open?'until it closes':'until your next meal';$('#fnw').style.left=`calc(${f.m/14.4}% - 1px)`}}
 }
 const slipRow=k=>`<section class="c s12"><div class="row" style="justify-content:space-between;gap:12px"><h2>Slipped, or shining?</h2><div class="row"><button class="b g s" data-a="sugar" data-v="${k}">I ate sugar</button><button class="b g s" data-a="junk" data-v="${k}">I ate junk</button><button class="b l s" data-a="looks" aria-pressed="${!!day(k).lg}">${day(k).lg?'Undo looking good':'I look good today'}</button></div></div></section>`;
 function vToday(){
   const p=P(),k=logDay,c=calc(p),v=day(k).v||{},e=eaten(k),s=score(k),on=inPlan(k),T=today(),st=streak(),wa=+v.water||0,sg=stepsOn(p,k),sp=+v.steps||0,left=c.kcal-e.k;
   const wk=[...Array(7)].map((_,i)=>add(k,i-6)),wmax=Math.max(sg,...wk.map(x=>+day(x).v?.steps||0));
   const ringIn=on?`<div class="dot"><span data-k="n-sc" data-n="${Math.round(s.p*100)}" data-d="0">${Math.round(s.p*100)}</span></div><span class="soft" style="margin-top:8px">plan score</span>`:`<div class="dot">${k<p.start?diff(k,p.start):'—'}</div><span class="soft" style="margin-top:8px">${k<p.start?'days to go':'plan ended'}</span>`;
-  return hero(k===T?`${hello()}, ${esc(p.name)}.`:D(k).toLocaleDateString('en-GB',{weekday:'long'})+', revisited.',dayLine(k),`<div class="row"><button class="b p" data-a="meal">${ic('plus')}Log meal or snack</button><button class="b" data-a="numbers">Log numbers</button><button class="b" data-a="health">${ic('heart')}Apple Health</button></div>${girl(moodToday(k),{cls:'hg'})}`,'s7 gh')+`
+  return hero(k===T?`${hello()}, ${esc(p.name)}.`:D(k).toLocaleDateString('en-GB',{weekday:'long'})+', revisited.',dayLine(k),`<div class="row"><button class="b p" data-a="meal">${ic('plus')}Log meal or snack</button><button class="b" data-a="numbers">Log numbers</button><button class="b" data-a="health">${ic('heart')}Apple Health</button><button class="b" data-a="phgo">${ic('cam')}Add photo</button><button class="b" data-a="gmeas">Measurements</button></div>${girl(moodToday(k),{cls:'hg'})}`,'s7 gh')+`
   <section class="c in dk s5 score">${ring('score',on?s.p:0,7,'var(--lime)','#ffffff1a',ringIn,'glow2')}<div style="align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1">${on?`<div><div class="num" style="font-size:50px">${s.d}<span style="font-size:28px;color:var(--soft)"> of ${s.n}</span></div><p class="soft">promises kept</p></div><div><div class="num" style="font-size:50px">${st}</div><p class="soft">${st===1?'day':'days'} in a row</p></div>`:`<p class="it" style="font-size:28px">${k<p.start?'Your plan opens on '+nice(p.start)+'.':'You reached the last day.'}</p>`}</div></section>
-  ${nagCard(k)}${fourCard(k)}${countCard()}${focusCard(k)}${photoNudge()}${simple()?slipRow(k):`<section class="c s4"><div class="sp"><h2>Calories</h2><span style="display:flex;gap:8px"><button class="ib t" data-a="ownk" aria-label="Change calories and deficit">${ic('edit')}</button><button class="ib t" data-a="meal" aria-label="Log food">${ic('plus')}</button></span></div>
+  ${nagCard(k)}${inPlan(k)||k<=T?clockCard(k):""}${k===T?fastCard():''}${fourCard(k)}${countCard()}${focusCard(k)}${photoNudge()}${simple()?slipRow(k):`<section class="c s4"><div class="sp"><h2>Calories</h2><span style="display:flex;gap:8px"><button class="ib t" data-a="ownk" aria-label="Change calories and deficit">${ic('edit')}</button><button class="ib t" data-a="meal" aria-label="Log food">${ic('plus')}</button></span></div>
     ${ring('kc',e.k/c.kcal,6.5,e.k>c.kcal*1.08?'var(--orange)':'var(--purple)','#EDE5F0',`<div class="num" style="font-size:62px">${cnt('kc',e.k)}</div><span class="soft" style="margin-top:8px">of ${num(c.kcal)} kcal</span>`,'cal')}
     <div class="row" style="justify-content:center;margin-top:18px"><span class="pill ${e.k&&left>=0?'lime':''}">${left>=0?num(left)+' kcal left':num(-left)+' kcal over'}</span></div></section>
   <section class="c s3"><div class="sp"><h2>Water</h2><button class="ib t" data-a="goals" aria-label="Change water goal">${ic('edit')}</button></div><div class="tubew"><div class="tube">${[.25,.5,.75].map(x=>`<s style="top:${x*100}%"></s>`).join('')}<i class="an" ${an('wt',wa/(c.water||2.5))}></i></div>
     <div style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="num big">${cnt('wa',wa,2)}</div><p class="soft" style="margin-top:8px">${c.water?'of '+c.water+' litres':"litres, your doctor's amount"}</p></div><div class="stack" style="gap:8px;justify-items:start"><button class="b g s" data-a="glass" data-v="1">${ic('plus')}250 ml</button><button class="b g s" data-a="glass" data-v="-1" ${wa?'':'disabled'}>Undo</button></div></div></div></section>
   <section class="c ol dk s5"><div class="sp"><h2>Steps</h2><button class="ib t" data-a="numbers" aria-label="Log steps">${ic('walk')}</button></div><div class="sp" style="align-items:flex-end"><div class="num big">${v.steps!=null?cnt('st',sp):'—'}</div><p class="soft" style="text-align:right">${v.steps==null?'Not logged yet<br>':sp>=sg?'Goal reached<br>':num(sg-sp)+' to go<br>'}goal ${num(sg)}</p></div>
     <div class="st7" role="img" aria-label="Steps, last seven days: ${wk.map(x=>nice(x)+' '+num(+day(x).v?.steps||0)).join(', ')}">${wk.map(x=>{const n=+day(x).v?.steps||0;return`<div class="${n>=stepsOn(p,x)&&n?'hit':''} ${x===k?'now':''}" title="${nice(x)}: ${n?num(n)+' steps':'nothing logged'}"><u><i class="an" ${an('s7'+x,n/wmax)}></i></u>${W[wd(x)][0]}</div>`}).join('')}</div></section>
-  ${fastCard('s5')}
-  <section class="c s7"><div class="sp"><h2>${k===T?"Today's plan":'The plan'}</h2>${on?`<span class="pill">${s.d} of ${s.n}</span>`:''}</div>${on?`<div class="two">${tasks(k).map(t=>chk(k,t)).join('')}</div><div class="row" style="margin-top:14px"><button class="b g s" data-a="task" data-k="${k}">${ic('plus')}Add your own</button><button class="b g s" data-a="sugar" data-v="${k}">I ate sugar</button><button class="b g s" data-a="junk" data-v="${k}">I ate junk</button></div>`:empty(k<p.start?'Not yet.':'All done.',k<p.start?'Your daily tasks appear here on '+long(p.start)+'.':'Start your next plan from the Plan page.')}</section>
+  <section class="c s12"><div class="sp"><h2>${k===T?"Today's plan":'The plan'}</h2>${on?`<span class="pill">${s.d} of ${s.n}</span>`:''}</div>${on?`<div class="two">${tasks(k).map(t=>chk(k,t)).join('')}</div><div class="row" style="margin-top:14px"><button class="b g s" data-a="task" data-k="${k}">${ic('plus')}Add your own</button><button class="b g s" data-a="sugar" data-v="${k}">I ate sugar</button><button class="b g s" data-a="junk" data-v="${k}">I ate junk</button></div>`:empty(k<p.start?'Not yet.':'All done.',k<p.start?'Your daily tasks appear here on '+long(p.start)+'.':'Start your next plan from the Plan page.')}</section>
   ${rxCards(k)}
   <section class="c in dk s12"><div class="row" style="justify-content:space-between;gap:16px"><p class="it" style="font-size:28px">${day(k).lg?'You felt good in the mirror. Keep that.':'Caught yourself looking good?'}</p><button class="b l" data-a="looks" aria-pressed="${!!day(k).lg}">${day(k).lg?'Undo':'I look good today'}</button></div></section>`}`;
 }
@@ -650,7 +648,7 @@ function vLife(){
   <section class="c s5"><div class="sp"><h2>Self-care</h2><span class="soft">${C.filter(x=>d.sc?.[x.id]).length} of ${C.length}</span></div>${C.map(x=>`<label class="chk"><input type="checkbox" id="sc-${esc(x.id)}" data-c="care" data-t="${esc(x.id)}" ${d.sc?.[x.id]?'checked':''}><span>${esc(x.n)}</span><button class="ib" data-a="care" data-v="${esc(x.id)}" aria-label="Edit ${esc(x.n)}">${ic('edit')}</button></label>`).join('')||empty('Nothing here.','Add one small kindness.')}${add1('care','Add self-care')}</section>
   <section class="c s7"><h2>Top 3</h2><div class="t3w">${[0,1,2].map(i=>`<div class="t3 ${top[i]?.d?'done':''}"><i>${i+1}</i><input type="text" id="top${i}" data-c="top" data-i="${i}" maxlength="80" value="${esc(top[i]?.t)}" placeholder="${['What matters most','What comes after that','What would be nice']
 [i]}" aria-label="Priority ${i+1}"><input type="checkbox" class="tk" id="topd${i}" data-c="topd" data-i="${i}" ${top[i]?.d?'checked':''} ${top[i]?.t?'':'disabled'} aria-label="Priority ${i+1} done"></div>`).join('')}</div></section>
-  <section class="c s12"><div class="sp"><h2>Notes</h2><button class="b g s" data-a="quote">Edit quote</button></div><button class="it quote" data-a="quote">“${esc(q)}”</button><textarea id="note" data-c="note" data-k="${k}" rows="4" maxlength="2000" style="margin-top:22px" placeholder="What do you want to remember?" aria-label="Notes for ${nice(k)}">${esc(d.note)}</textarea></section>${confCard(k)}${journalCard(k)}`;
+  ${selfCard(k)}${makeupCard()}<section class="c s12"><div class="sp"><h2>Notes</h2><button class="b g s" data-a="quote">Edit quote</button></div><button class="it quote" data-a="quote">“${esc(q)}”</button><textarea id="note" data-c="note" data-k="${k}" rows="4" maxlength="2000" style="margin-top:22px" placeholder="What do you want to remember?" aria-label="Notes for ${nice(k)}">${esc(d.note)}</textarea></section>${confCard(k)}${journalCard(k)}`;
 }
 const gStep=g=>Math.max(1,Math.round(g.of/10));
 
@@ -698,6 +696,7 @@ function vFood(){
   ${lowNote(k)}
   <section class="c s7"><div class="sp"><h2>${k===today()?"Today's meals":'Meals on '+nice(k)}</h2>${e.n?`<span class="soft">${e.n} ${e.n===1?'food':'foods'}</span>`:''}</div>${e.n?Object.entries(gr).map(([t,a])=>`<div class="ml"><time>${t?t12(t):'—'}</time><div>${a.map(x=>`<button class="fi" data-a="editf" data-i="${x.i}" aria-label="Edit ${esc(x.n)}"><span>${esc(x.n)}${x.g?`, ${num(x.g)} g`:''}<small>P ${g1(x.p)} &nbsp; C ${g1(x.cb)} &nbsp; F ${g1(x.ft)} &nbsp; Fibre ${g1(x.fb)}</small></span><b>${num(x.k)}</b></button>`).join('')}</div></div>`).join(''):empty('Nothing eaten yet.','Type what you ate, such as 3 eggs, and it lands here.')}</section>
   <section class="c te dk s5"><div class="sp"><h2>Hydration</h2>${ic('drop')}</div><div style="margin:auto 0;padding:10px 0 20px"><span class="num" style="font-size:96px">${cnt('wa',wa,2)}</span><span class="it" style="font-size:26px">litres</span></div>${bar('wb',wa/(c.water||2.5))}<p class="soft" style="margin:12px 0 18px">${c.water?(wa>=c.water?'Goal reached.':dec(c.water-wa,2)+' L left of '+c.water+' L. Spread it over the day.'):"Drink your doctor's amount."}</p><div class="row"><button class="b l s" data-a="glass" data-v="1">${ic('plus')}250 ml</button><button class="b w s" data-a="glass" data-v="-1" ${wa?'':'disabled'}>Undo</button></div></section>
+  ${kitchenCard()}${ideasCard()}${styleCard()}
   <section class="c s12" id="addfood"><h2>Add food</h2><div>${mealUI()}</div></section>`;
 }
 /* ================= BODY ================= */
@@ -736,7 +735,7 @@ function vBody(){
   <section class="c s8"><h2>How does your body feel?</h2><div class="chips">${CHIPS.filter(x=>p.sex==='f'||x!=='On my period').map(x=>`<button data-a="chip" data-v="${x}" aria-pressed="${!!d.ci?.includes(x)}">${x}</button>`).join('')}</div><p class="it" style="font-size:25px;margin-top:auto;padding-top:26px">${d.ci?.includes('Bloated')?'Water retention can hide fat loss for a week or two.':d.ci?.length?'Noted. Patterns show up over a few weeks.':'Tap what is true. It takes three seconds.'}</p></section>
   <section class="c s12"><h2>BMI calculator</h2><div class="pn" style="background:none;padding:0;margin:0"><div class="g4"><label class="f">Height, cm<input id="bh" type="number" inputmode="decimal" value="${p.cm}" style="background:var(--tint)"></label><label class="f">Weight, kg<input id="bw" type="number" inputmode="decimal" value="${lw}" style="background:var(--tint)"></label></div></div><p id="bo" class="it" style="font-size:27px;margin-top:20px"></p><div class="scale"><i id="bs" style="box-shadow:none;background:var(--ink)"></i></div><p class="soft">18.5 to 24.9 is the healthy range for adults.</p></section>
   ${p.h.includes('pcos')?`<section class="c ol dk s12"><h2>Your PCOS / PCOD plan</h2><ul class="list two">${pcos.map(x=>`<li style="break-inside:avoid;margin-bottom:12px">${x}</li>`).join('')}</ul></section>`:''}
-  ${photoCard()}
+  ${whyCard()}${photoCard()}
   <section class="c s12"><div class="sp"><h2>Health app</h2>${ic('cam')}</div><p class="soft">Bring in steps, sleep, weight and workouts from Apple Health or Huawei Health.</p><button class="b p s" style="align-self:flex-start;margin-top:16px" data-a="health">${ic('heart')}Paste from Apple Health</button><p class="soft" style="margin-top:20px">Or use a screenshot of the day's summary.</p>${canPic?`<label class="b g s" style="align-self:flex-start;margin-top:16px;position:relative">Choose screenshots<input type="file" id="hw" data-c="hw" accept="image/jpeg,image/png,image/webp" multiple style="position:absolute;inset:0;opacity:0"></label>`:'<p style="margin-top:12px">Reading screenshots works when you open this app in Claude.</p>'}<p id="hm" class="soft" role="status" style="margin-top:10px">${esc(hmsg)}</p><div id="hr">${hwHtml()}</div></section>`;
 }
 const bmiOut=()=>{const b=bmi($('#bw').value,$('#bh').value),ok=b>8&&b<120;$('#bo').textContent=ok?`${b.toFixed(1)}, ${bmiName(b).toLowerCase()}.`:'Enter a height and weight.';$('#bs').style.left=scaleAt(ok?b:16)+'%'};
@@ -911,13 +910,13 @@ function cleanBackup(o){
   const src=o&&typeof o==='object'?(o.data&&typeof o.data==='object'?o.data:o):null;if(!src)return null;const r={};
   const N=(v,a,b)=>clampN(v,a,b),dt=/^\d{4}-\d\d-\d\d$/;
   for(const k in src){
-    if(!/^(profile|habits|care|quote|rx|foods|lines|photolog|[dw]-\d{4}-\d\d-\d\d)$/.test(k))continue;const x=src[k];if(!x||typeof x.v!=='object'||!x.v)continue;const v=clone(x.v);
-    if(k==='profile'){for(const q of['age','cm','kg','goal','months','act','lift'])v[q]=+v[q];if(!(v.age>=18&&v.cm>=120&&v.kg>=30&&v.goal>=30&&v.months>0&&v.months<=12&&v.act>=1&&v.act<=2.5)||!FAST[v.fast]||!CARDIO[v.place]||!dt.test(v.start)||!/^\d\d:\d\d/.test(v.first)||!Array.isArray(v.h)||!Array.isArray(v.cardio))return null;for(const q in LIM)if(v[q]!=null&&!(v[q]=N(v[q],LIM[q][1],LIM[q][2])))delete v[q];if(v.gapOwn!=null)v.gapOwn=N(v.gapOwn,0,9999)??500;if(v.gd!=null&&(!dt.test(v.gd)||v.gd<=v.start||v.gd>add(v.start,800))){delete v.gd;delete v.fit}if(v.off&&!Array.isArray(v.off))delete v.off;if(v.kg0!=null)v.kg0=+v.kg0||v.kg;v.name=String(v.name||'').slice(0,40);if(v.fo!=null)v.fo=String(v.fo).slice(0,80)}
+    if(!/^(profile|habits|care|quote|rx|foods|pantry|sched|fast|makeup|reasons|self|lines|photolog|[dw]-\d{4}-\d\d-\d\d)$/.test(k))continue;const x=src[k];if(!x||typeof x.v!=='object'||!x.v)continue;const v=clone(x.v);
+    if(k==='profile'){for(const q of['age','cm','kg','goal','months','act','lift'])v[q]=+v[q];if(!(v.age>=18&&v.cm>=120&&v.kg>=30&&v.goal>=30&&v.months>0&&v.months<=12&&v.act>=1&&v.act<=2.5)||!FAST[v.fast]||!CARDIO[v.place]||!dt.test(v.start)||!/^\d\d:\d\d/.test(v.first)||!Array.isArray(v.h)||!Array.isArray(v.cardio))return null;for(const q in LIM)if(v[q]!=null&&!(v[q]=N(v[q],LIM[q][1],LIM[q][2])))delete v[q];if(v.gapOwn!=null)v.gapOwn=N(v.gapOwn,0,9999)??500;if(v.gd!=null&&(!dt.test(v.gd)||v.gd<=v.start||v.gd>add(v.start,800))){delete v.gd;delete v.fit}if(v.off&&!Array.isArray(v.off))delete v.off;if(v.style&&!STY[v.style])delete v.style;if(v.kg0!=null)v.kg0=+v.kg0||v.kg;v.name=String(v.name||'').slice(0,40);if(v.fo!=null)v.fo=String(v.fo).slice(0,80)}
     if(k[0]==='d'){v.c=v.c&&typeof v.c==='object'?v.c:{};const w=v.v||{};v.v={};for(const[q,a,b]of[['kg',25,400],['steps',0,1e5],['water',0,10],['sleep',0,24]])if(N(w[q],a,b)!=null)v.v[q]=+w[q];
       if(v.foods)v.foods=(Array.isArray(v.foods)?v.foods:[]).filter(f=>f&&has(f.k)).map(f=>{const z={n:String(f.n||'Food').slice(0,60),k:+f.k,p:+f.p||0};for(const q of['g','cb','ft','fb'])if(has(f[q]))z[q]=+f[q];if(/^\d\d:\d\d$/.test(f.t))z.t=f.t;return z});
       if(v.wo)v.wo=(Array.isArray(v.wo)?v.wo:[]).filter(f=>f&&+f.m>0).map(f=>({n:String(f.n||'Workout').slice(0,60),m:+f.m,s:String(f.s||'').slice(0,240),...(f.b?{b:1}:{})}));
-      for(const q of['extra','top','ci'])if(v[q]&&!Array.isArray(v[q]))delete v[q];if(v.goal&&!(+v.goal.of>0))delete v.goal;if(v.goal){v.goal.n=+v.goal.n||0;v.goal.of=+v.goal.of}if(!FACES[v.mood])delete v.mood;if(v.ms){const z={};for(const[m]of MEAS){const y=N(v.ms[m],10,250);if(y!=null)z[m]=y}v.ms=z}if(v.j){const z={};for(const[q]of JALL)if(typeof v.j[q]==='string'&&v.j[q])z[q]=v.j[q].slice(0,4000);if(Object.keys(z).length)v.j=z;else delete v.j}}
-    if(k[0]==='w'&&!(Array.isArray(v.g)&&v.g.length===3))continue;if((k==='habits'||k==='care'||k==='rx'||k==='foods')&&!Array.isArray(v.l))continue;if(k==='rx')v.l=v.l.filter(x=>x&&x.n&&RG[x.g]&&RW[x.w]).map(x=>({...x,id:String(x.id),n:String(x.n).slice(0,60)}));if(k==='foods')v.l=v.l.filter(x=>x&&x.n&&has(x.k)&&has(x.p)).map(x=>{const z={id:String(x.id),n:String(x.n).slice(0,60)};for(const q of['k','p','c','f','b'])if(has(x[q]))z[q]=+x[q];if(x.x)z.x=1;return z});if(k==='photolog'&&!Array.isArray(v.l))continue;if(k==='lines')for(const q of['s','p'])v[q]=(Array.isArray(v[q])?v[q]:[]).slice(0,30).map(x=>String(x).slice(0,160));
+      for(const q of['extra','top','ci'])if(v[q]&&!Array.isArray(v[q]))delete v[q];if(v.goal&&!(+v.goal.of>0))delete v.goal;if(v.goal){v.goal.n=+v.goal.n||0;v.goal.of=+v.goal.of}if(!FACES[v.mood])delete v.mood;if(v.me!=null)v.me=String(v.me).slice(0,160);if(v.ms){const z={};for(const[m]of MEAS){const y=N(v.ms[m],10,250);if(y!=null)z[m]=y}v.ms=z}if(v.j){const z={};for(const[q]of JALL)if(typeof v.j[q]==='string'&&v.j[q])z[q]=v.j[q].slice(0,4000);if(Object.keys(z).length)v.j=z;else delete v.j}}
+    if(k[0]==='w'&&!(Array.isArray(v.g)&&v.g.length===3))continue;if((k==='habits'||k==='care'||k==='rx'||k==='foods'||k==='pantry')&&!Array.isArray(v.l))continue;if(k==='fast'||k==='makeup'||k==='reasons'||k==='self'){const st=a=>(Array.isArray(a)?a:[]).map(x=>String(x).trim().slice(0,160)).filter(Boolean).slice(0,40);if(k!=='reasons'&&k!=='self'&&!Array.isArray(v.l))continue;const z=k==='fast'?cleanFast(v):k==='reasons'?{p:st(v.p),n:st(v.n)}:k==='self'?{t:st(v.t),...(st(v.h).length?{h:st(v.h)}:{})}:{l:st(v.l)};if(k==='makeup'&&!z.l.length)continue;r[k]={k,v:z,ts:+x.ts||1};continue}if(k==='sched'){r[k]={k,v:cleanSched(v),ts:+x.ts||1};continue}if(k==='pantry')v.l=v.l.filter(x=>x&&x.n&&x.id).slice(0,200).map(x=>({id:String(x.id).slice(0,40),n:String(x.n).slice(0,60),...(x.f?{f:String(x.f).slice(0,60)}:{}),...(x.s?{s:1}:{}),...(x.o?{o:1}:{})}));if(k==='rx')v.l=v.l.filter(x=>x&&x.n&&RG[x.g]&&RW[x.w]).map(x=>{const z={...x,id:String(x.id),n:String(x.n).slice(0,60)};if(z.dy&&!(Array.isArray(z.dy)&&z.dy.length&&z.dy.every(d=>Number.isInteger(d)&&d>=0&&d<7)))delete z.dy;return z});if(k==='foods')v.l=v.l.filter(x=>x&&x.n&&has(x.k)&&has(x.p)).map(x=>{const z={id:String(x.id),n:String(x.n).slice(0,60)};for(const q of['k','p','c','f','b'])if(has(x[q]))z[q]=+x[q];if(x.x)z.x=1;return z});if(k==='photolog'&&!Array.isArray(v.l))continue;if(k==='lines')for(const q of['s','p'])v[q]=(Array.isArray(v[q])?v[q]:[]).slice(0,30).map(x=>String(x).slice(0,160));
     r[k]={k,v,ts:+x.ts||1};
   }
   return r.profile?r:null;
@@ -1080,14 +1079,14 @@ function onChange(t,c){
   if(c==='hw')readHw(t.files);if(c==='jr'){clearTimeout(jrT);jrT=null;jrSave(t)}
   if(c==='ph'){const f=t.files[0];t.value='';phAdd(f)}
   if(c==='blk'){setDay(logDay,d=>{d.bl??={};if(t.checked)d.bl[t.dataset.t]=true;else delete d.bl[t.dataset.t];sync(d,logDay)});render()}
-  if(c==='imp'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(x=>{let o=null;try{const j=JSON.parse(x);o=cleanBackup(j);impPh=(Array.isArray(j.photos)?j.photos:[]).filter(okPh).slice(0,500)}catch{}
+  if(c==='imp'&&t.files[0]){const f=t.files[0];t.value='';f.text().then(x=>{let o=null;try{const j=JSON.parse(x);if(j.add===1)return addThings(j);o=cleanBackup(j);impPh=(Array.isArray(j.photos)?j.photos:[]).filter(okPh).slice(0,500)}catch{}
     if(!o){toast('That is not a 2027 Wrap backup file');return}imp=o;const n=Object.keys(o).filter(k=>k[0]==='d').length;
     if(!P()){A2.impr();return}
     openSheet(shead('Import backup',`${esc(o.profile.v.name)}'s plan with ${dayw(n)} of logs.`)+`<div class="stack"><button class="mrow" data-a="impm">${ic('plus')}<span><b>Add to what is here</b><small class="soft">Where both have the same day, the newer one stays.</small></span></button><button class="mrow" data-a="impr">${ic('down')}<span><b>Replace everything</b><small class="soft">What is on this device now is removed.</small></span></button></div>`)})}
 }
 function onSubmit(e){
   const f=e.target;
-  if(f.dataset.lock)return void lockSubmit();
+  if(f.dataset.lock)return void lockSubmit();if(f.dataset.kitchen)return void kSubmit();
   if(f.id==='ob')nextStep();
   if(f.id==='ff'){if(!pend.length||!pend.every(ready1))return;const t=$('#ptime').value,n=pend.length;
     const nw=pend.filter(x=>x.own&&!FOODS.some(q=>q[0].toLowerCase()===x.n.toLowerCase()));if(nw.length){const l=clone(doc('foods')?.l||[]);for(const x of nw){const z={id:uidn('f')+l.length,n:x.n,k:+x.k,p:+x.p};if(has(x.c))z.c=+x.c;if(has(x.f))z.f=+x.f;if(has(x.b))z.b=+x.b;const i=l.findIndex(q=>q.n.toLowerCase()===x.n.toLowerCase());if(i<0)l.unshift(z);else l[i]=z}put('foods',{l})}
@@ -1103,12 +1102,12 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(vie
 const RX0=[{id:'multi',n:'Multivitamin',g:'supp',w:'am'},{id:'omega',n:'Omega tablet',g:'supp',w:'am'},{id:'serum',n:'Eucerin face serum',g:'skin',w:'both'},{id:'cica',n:'La Roche-Posay Cicaplast balm',g:'skin',w:'pm'},{id:'ir1',n:'Protein and vegetables first, carbs last',g:'ir',w:'any'},{id:'ir2',n:'10-minute walk after my biggest meal',g:'ir',w:'any'},{id:'ir3',n:'No sugary drinks',g:'ir',w:'any'},{id:'ir4',n:'Whole grains or dal instead of white rice or bread',g:'ir',w:'any'},{id:'fd1',n:'Washed gently, no scrubbing',g:'fold',w:'any'},{id:'fd2',n:'Dried well, then moisturised',g:'fold',w:'any'},{id:'fd3',n:'Wore something soft that does not rub',g:'fold',w:'any'}];
 const FOLDN='Often a sign of insulin resistance, not dirt, so scrubbing makes it darker. It can fade slowly as your insulin improves. Ask a doctor to check your blood sugar, and ask about creams. Avoid bleaching or “whitening” creams bought without advice.';
 const RG={fold:['Neck, underarms, inner thighs','drop','c'],supp:['Supplements','sparkle','c'],skin:['Skincare','drop','c'],ir:['Insulin resistance care','heart','c te dk']},RW={am:'Morning',pm:'Evening',both:'Morning and evening',any:'Any time'};
-const rxAll=()=>{const l=doc('rx')?.l;return l?[...l,...RX0.filter(x=>x.g==='fold'&&!l.some(y=>y.id===x.id))]:RX0},rxOn=()=>alive(rxAll()).filter(x=>x.g!=='ir'||P().h.includes('ir'));
+const rxAll=()=>{const l=doc('rx')?.l;return l?[...l,...RX0.filter(x=>x.g==='fold'&&!l.some(y=>y.id===x.id))]:RX0},rxDue=(k=logDay)=>rxOn().filter(x=>!x.dy||x.dy.includes(wd(k))),FREQ={'Every day':null,'Monday, Wednesday, Friday':[0,2,4],'Tuesday, Thursday, Saturday':[1,3,5],'Once a week, Sunday':[6]},freqOf=x=>Object.keys(FREQ).find(q=>String(FREQ[q])===String(x?.dy||null))||'Every day',skO=x=>x.g!=='skin'?0:/wash|cleans/i.test(x.n)?1:/serum/i.test(x.n)?2:/acid|cream on neck|roll-on|retin/i.test(x.n)?3:/moistur/i.test(x.n)?4:/balm/i.test(x.n)?5:/sunscreen|spf/i.test(x.n)?6:3,rxOn=()=>alive(rxAll()).filter(x=>x.g!=='ir'||P().h.includes('ir')).sort((a,b)=>skO(a)-skO(b));
 const rxSlots=x=>x.w==='both'?[x.id+':am',x.id+':pm']:[x.id];
-const rxLeft=k=>rxOn().filter(x=>x.g!=='ir'&&x.g!=='fold'&&rxSlots(x).some(s=>!day(k).rx?.[s])).map(x=>x.n);
+const rxLeft=k=>rxDue(k).filter(x=>x.g!=='ir'&&x.g!=='fold'&&rxSlots(x).some(s=>!day(k).rx?.[s])).map(x=>x.n);
 function rxCards(k){
   const G=['supp','skin','ir','fold'].filter(g=>g!=='ir'||P().h.includes('ir')),r=day(k).rx||{};
-  return G.map(g=>{const l=rxOn().filter(x=>x.g===g),sl=l.flatMap(rxSlots),row=(x,s,t)=>`<label class="chk"><input type="checkbox" id="rx-${esc(s)}" data-c="rx" data-t="${esc(s)}" ${r[s]?'checked':''}><span>${esc(x.n)}${t?`<small>${t}</small>`:''}</span><button class="ib" data-a="rx" data-v="${esc(x.id)}" aria-label="Edit ${esc(x.n)}">${ic('edit')}</button></label>`;
+  return G.map(g=>{const l=rxOn().filter(x=>x.g===g),sl=l.filter(x=>!x.dy||x.dy.includes(wd(k))).flatMap(rxSlots),row=(x,s,t)=>`<label class="chk"><input type="checkbox" id="rx-${esc(s)}" data-c="rx" data-t="${esc(s)}" ${r[s]?'checked':''}><span>${esc(x.n)}${t||x.dy?`<small>${[t,x.dy?freqOf(x)+(x.dy.includes(wd(k))?'':'. Not today'):''].filter(Boolean).join('. ')}</small>`:''}</span><button class="ib" data-a="rx" data-v="${esc(x.id)}" aria-label="Edit ${esc(x.n)}">${ic('edit')}</button></label>`;
     return`<section class="${RG[g][2]} ${G.length===4?'s6':'s4'}"><div class="sp"><h2>${RG[g][0]}</h2><span class="soft">${sl.filter(s=>r[s]).length} of ${sl.length}</span></div>${l.map(x=>x.w==='both'?row(x,x.id+':am','Morning')+row(x,x.id+':pm','Evening'):row(x,x.id,x.w==='any'?'':RW[x.w])).join('')||empty('Nothing here.','Add what you use.')}${g==='fold'?`<p class="soft" style="margin-top:10px">${FOLDN}</p>`:''}${add1('rx','Add to this list',`data-g="${g}"`)}</section>`}).join('');
 }
 /* ================= SCOLDING AND PRAISE ================= */
@@ -1143,7 +1142,7 @@ function soonNote(p,date){
 const LIM={waterOwn:['Water',.5,5,'L'],stepsOwn:['Steps',500,50000,''],sleepOwn:['Sleep',5,12,'hours'],protOwn:['Protein',30,250,'g'],carbOwn:['Carbs',20,500,'g'],fatOwn:['Fat',20,200,'g'],fibOwn:['Fibre',10,80,'g']};
 const refit=p=>p.fit&&p.gd&&p.gd>today()?{...p,cal:'gap',gapOwn:Math.max(0,gapFor(p,p.gd))}:p;
 const TASKS=[['water','Water'],['steps','Steps'],['fast','Eating window'],['kcal','Calories'],['protein','Protein'],['work','Workout'],['clean','No junk or sugary drinks'],['face','Face and lymph'],['sleep','Sleep']];
-const mineRows=()=>[['goals','plan','My goals','Goal weight, goal date, water, steps, sleep, macros'],['ownk','flame','Calories and deficit','Your deficit, your number, or fit it to your date'],['tasksel','check','Daily checklist','Choose which boxes you want'],['words','pen','Scolding and praise','Add your own lines'],['anim','sparkle','Moving pictures',calmOn?'Off. Tap to turn on':'On. Tap to turn off'],['acct','user','Login',doc('lock')?.h?'Log out, or change your password':'Set a password for this app']].map(x=>`<button class="mrow" data-a="${x[0]}">${ic(x[1])}<span><b>${x[2]}</b><small class="soft">${x[3]}</small></span>${ic('right')}</button>`).join('');
+const mineRows=()=>[['ckhours','today','My hours','When you wake, work and sleep. Your timetable follows'],['goals','plan','My goals','Goal weight, goal date, water, steps, sleep, macros'],['ownk','flame','Calories and deficit','Your deficit, your number, or fit it to your date'],['tasksel','check','Daily checklist','Choose which boxes you want'],['words','pen','Scolding and praise','Add your own lines'],['anim','sparkle','Moving pictures',calmOn?'Off. Tap to turn on':'On. Tap to turn off'],['acct','user','Login',doc('lock')?.h?'Log out, or change your password':'Set a password for this app']].map(x=>`<button class="mrow" data-a="${x[0]}">${ic(x[1])}<span><b>${x[2]}</b><small class="soft">${x[3]}</small></span>${ic('right')}</button>`).join('');
 function kcalLive(){
   const f=$('#sf');if(!f?.how)return;const p={...P(),kg:lastWeight()},h=f.how.value,o=$('#kcl');
   f.gap.closest('label').hidden=h!=='gap';f.own.closest('label').hidden=h!=='own';
@@ -1189,7 +1188,7 @@ async function lockSubmit(){
 /* ================= ACTIONS ================= */
 Object.assign(A2,{
   rx(b){const l=clone(rxAll()),x=l.find(a=>a.id===b.dataset.v),g=x?.g||b.dataset.g,G=Object.entries(RG);
-    form(x?'Edit item':'Add to '+RG[g][0].toLowerCase(),[{n:'n',l:'Name',v:x?.n,a:{maxlength:60,placeholder:{supp:'Vitamin D, 1000 IU',skin:'Sunscreen SPF 50',ir:'Medicine my doctor gave me'}[g]}},{n:'w',l:'When',type:'select',o:Object.values(RW),v:RW[x?.w||'am']},{n:'g',l:'List',type:'select',o:G.map(q=>q[1][0]),v:RG[g][0]}],v=>{if(!v.n)return'Give it a name.';const w=Object.keys(RW).find(q=>RW[q]===v.w),ng=G.find(q=>q[1][0]===v.g)[0];if(x)Object.assign(x,{n:v.n,w,g:ng});else l.push({id:uidn('r'),n:v.n,w,g:ng});put('rx',{l})},{sub:g==='supp'?'Follow the dose on the label or from your doctor.':'',del:x&&(()=>{x.x=1;put('rx',{l})})})},
+    form(x?'Edit item':'Add to '+RG[g][0].toLowerCase(),[{n:'n',l:'Name',v:x?.n,a:{maxlength:60,placeholder:{supp:'Vitamin D, 1000 IU',skin:'Sunscreen SPF 50',ir:'Medicine my doctor gave me'}[g]}},{n:'w',l:'When',type:'select',o:Object.values(RW),v:RW[x?.w||'am']},{n:'dy',l:'How often',type:'select',o:Object.keys(FREQ),v:freqOf(x)},{n:'g',l:'List',type:'select',o:G.map(q=>q[1][0]),v:RG[g][0]}],v=>{if(!v.n)return'Give it a name.';const w=Object.keys(RW).find(q=>RW[q]===v.w),ng=G.find(q=>q[1][0]===v.g)[0];const y=x||{id:uidn('r')};Object.assign(y,{n:v.n,w,g:ng});if(FREQ[v.dy])y.dy=FREQ[v.dy];else delete y.dy;if(!x)l.push(y);put('rx',{l})},{sub:g==='supp'?'Follow the dose on the label or from your doctor.':'',del:x&&(()=>{x.x=1;put('rx',{l})})})},
   sugar(b){slip('sugar',b.dataset.v)},junk(b){slip('junk',b.dataset.v)},
   looks(){const on=!day(logDay).lg;setDay(logDay,d=>{if(on)d.lg=true;else delete d.lg});render();if(on)show('Yes, you do',pickLine('p',PRAISELOOK),'Remember this feeling. You built it.')},
   goals(){const p=P(),lw=lastWeight(),c=calc(p),own=(n,s)=>({n,l:`${LIM[n][0]} a day${LIM[n][3]?', '+LIM[n][3]:''}`,type:'number',v:p[n],a:{min:LIM[n][1],max:LIM[n][2],placeholder:s!=null?'Now '+s+' (formula)':"Your doctor's amount"}});
@@ -1270,7 +1269,7 @@ Object.assign(A2,{
 /* ================= FOUR THINGS A DAY ================= */
 const simple=()=>{const p=P();return p.simple!=null?!!p.simple:today()>=p.start&&diff(p.start,today())<7};
 function fourState(k){
-  const v=day(k).v||{},c=calc(P()),e=eaten(k),wa=+v.water||0,r=day(k).rx||{},L=rxOn().filter(x=>x.g!=='ir'&&x.g!=='fold');
+  const v=day(k).v||{},c=calc(P()),e=eaten(k),wa=+v.water||0,r=day(k).rx||{},L=rxDue(k).filter(x=>x.g!=='ir'&&x.g!=='fold');
   const am=L.filter(x=>x.w!=='pm').map(x=>[x.w==='both'?x.id+':am':x.id,x.n]),pm=L.filter(x=>x.w==='pm'||x.w==='both').map(x=>[x.w==='both'?x.id+':pm':x.id,x.n]),all=a=>a.every(q=>r[q[0]]);
   return{v,c,e,wa,r,am,pm,ok:[v.kg!=null&&all(am),e.n>0,c.water?wa>=c.water:wa>0,v.steps!=null&&all(pm)]};
 }
@@ -1516,6 +1515,382 @@ Object.assign(ALIAS,{"puri":"Poori","batura":"Bhatura","vegetable pulao":"Pulao,
 const closeTo=t=>{const q=wordsOf(t).filter(w=>!SKIP.has(w)&&!/^\d/.test(w)&&!UN[w]);return allFoods().map(f=>{const w=wordsOf(f[0]);return[f[0],q.reduce((a,x)=>a+(w.some(y=>near(x,y)||(x.length>3&&y.length>3&&x.slice(0,4)===y.slice(0,4)))?1:0),0)-w.length*.05]}).filter(x=>x[1]>.5).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])};
 Object.assign(A2,{swapf(b){const{m,v}=b.dataset,a=(/^\s*[\d½¼¾./]+\s*(?:(?:g|gm|grams?|kg|ml|cups?|plates?|bowls?|pieces?|slices?)\b)?/i.exec(m)||[''])[0];ftx=ftx.replace(m,(a.trim()+' '+v.replace(/,/g,'')).trim());const e=$('#ft');if(e)e.value=ftx;fmsg='';say('#fm','');drawEat()}});
 
+/* ================= MY KITCHEN: what is at home, and what to eat from it ================= */
+/* shop names for foods the app counts as cooked */
+const GROC={"atta":"Chapati","wheat flour":"Chapati","whole wheat flour":"Chapati","flour":"Chapati","dosa batter":"Dosa, plain","idli batter":"Idli","batter":"Idli","chicken leg":"Chicken drumstick, cooked","chicken thigh":"Chicken thigh, cooked","chicken mince":"Keema","mince":"Beef mince, cooked","minced beef":"Beef mince, cooked","beef mince":"Beef mince, cooked","lamb":"Lamb, cooked","salmon":"Salmon, cooked","oat":"Oats, dry","rolled oat":"Oats, dry","quaker oat":"Oats, dry","toor dal":"Dal, cooked","moong dal":"Dal, cooked","masoor dal":"Dal, cooked","chana dal":"Dal, cooked","red lentil":"Dal, cooked","chickpea":"Chickpeas, cooked","kadala":"Chickpeas, cooked","green gram":"Green gram, cooked","rajma":"Rajma, cooked","basmati rice":"Rice, cooked","basmati":"Rice, cooked","macaroni":"Pasta, cooked","cooking oil":"Oil or ghee","sunflower oil":"Oil or ghee","vegetable oil":"Oil or ghee","skimmed milk":"Milk, skimmed","low fat milk":"Milk, skimmed","low fat yogurt":"Greek yogurt, low fat","capsicum":"Bell pepper","brinjal":"Eggplant, cooked","aubergine":"Eggplant, cooked","courgette":"Zucchini, cooked","bean":"Green beans, cooked","green bean":"Green beans, cooked","cabbage":"Cabbage, raw","cauliflower":"Cauliflower, cooked","broccoli":"Broccoli, cooked","beetroot":"Beetroot, cooked","pumpkin":"Pumpkin, cooked","sweet potato":"Sweet potato, boiled","kabuli chana":"Chickpeas, cooked","quinoa":"Quinoa, cooked","couscous":"Couscous, cooked","poha":"Poha, cooked","rava":"Upma","semolina":"Upma","vermicelli":"Idiyappam","squid":"Squid, cooked","crab":"Crab, cooked","mackerel":"Mackerel, cooked","tilapia":"Tilapia, cooked","hammour":"King fish, grilled","strawberry":"Strawberries","blueberry":"Blueberries","cherry":"Cherries","cream cheese":"Cream cheese","cheese slice":"Cheese slice, processed","soya chunk":"Soya chunks, dry","makhana":"Makhana, roasted","popcorn":"Popcorn, plain","muesli":"Muesli, dry","cornflake":"Cornflakes, dry","date":"Dates","cashew":"Cashews","walnut":"Walnuts","almond":"Almonds","almond milk":"Almond milk, unsweetened","butter fruit":"Avocado","sausage":"Chicken sausage","fish fillet":"King fish, grilled","coffee powder":"Black coffee or tea","espresso":"Black coffee or tea","double espresso":"Black coffee or tea","americano":"Black coffee or tea","frozen strawberry":"Strawberries"};
+/* kept on the list, but too small to count */
+const SEASON=['salt','pepper','black pepper','garlic','ginger','ginger garlic paste','green chilli','red chilli','chilli','chili','chilli powder','coriander','coriander leaf','mint','curry leaf','leaf','turmeric','cumin','jeera','masala','garam masala','chicken masala','spice','mustard','mustard seed','vinegar','soy sauce','ketchup','tomato ketchup','tomato paste','tomato sauce','lemon','lime','cinnamon','cardamom','clove','yeast','baking powder','baking soda','stock cube','water','stevia','coconut milk','tamarind','oregano','zaatar','fennel','fennel seed','saunf','cinnamon powder','ginger powder','turmeric powder','basic spice','black seed','kalonji','sumac','sumak','rose water','vanilla'].map(s=>wordsOf(s).join(' '));
+const KSET=o=>{const m={};for(const r in o)for(const n of o[r])m[n]=r;return m};
+const KR=KSET({
+  bowl:['Oats, dry','Muesli, dry','Cornflakes, dry','Granola'],
+  dairy:['Greek yogurt, low fat','Curd, whole milk','Laban, low fat','Milk, full fat','Milk, skimmed','Cottage cheese, low fat','Soy milk','Buttermilk, salted','Almond milk, unsweetened'],
+  nut:['Almonds','Walnuts','Cashews','Pistachios','Peanuts, roasted','Peanut butter','Chia seeds','Flax seeds','Sunflower seeds','Pumpkin seeds','Hazelnuts','Roasted chana','Makhana, roasted'],
+  fruit:['Apple','Banana, peeled','Strawberries','Orange','Mango','Papaya','Watermelon','Pineapple','Grapes','Pomegranate seeds','Guava','Kiwi','Pear','Blueberries','Peach','Plum','Apricot','Cherries','Raspberries','Dragon fruit','Melon','Lychee','Fig, fresh','Jackfruit','Mandarin','Grapefruit'],
+  veg:['Broccoli, cooked','Cucumber','Tomato','Carrot, raw','Lettuce','Green salad, no dressing','Mushrooms, cooked','Cauliflower, cooked','Okra, cooked','Spinach, cooked','Bell pepper','Zucchini, cooked','Asparagus, cooked','Green beans, cooked','Cabbage, raw','Radish','Eggplant, cooked','Pumpkin, cooked','Beetroot, cooked','Bitter gourd, cooked','Green peas, cooked','Beans thoran','Cabbage thoran','Beetroot thoran','Mixed vegetable curry','Avial','Fattoush','Tabbouleh','Greek salad','Bhindi masala','Aloo gobi','Baingan bharta','Olan','Drumstick curry','Sprouts salad'],
+  carb:['Chapati','Dosa, plain','Bread','Rice, cooked','Pasta, cooked','Potato, boiled','Idli','Appam','Puttu','Idiyappam','Upma','Poha, cooked','Uttapam','Parotta','Naan','Khubz, Arabic bread','Whole wheat bread','Brown rice, cooked','Kerala matta rice, cooked','Quinoa, cooked','Noodles, cooked','Sweet potato, boiled','Tapioca, boiled','Ghee rice','Sweetcorn, boiled','Couscous, cooked','Bulgur, cooked','Barley, cooked','Tortilla wrap','Bun','Bagel','Aloo paratha'],
+  main:['Boiled egg','Egg white, boiled','Omelette','Paneer','Dal, cooked','Chickpeas, cooked','Rajma, cooked','Chana masala','Green gram, cooked','Sambar','Palak paneer','Tofu, firm','Halloumi','Mozzarella','Labneh','Dal tadka','Dal makhani','Kadala curry','Egg curry','Egg roast','Chicken curry','Butter chicken','Mutton curry','Beef curry','Prawn curry','Paneer butter masala','Matar paneer','Kadai paneer','Lentil soup','Chicken stew','Mutton stew','Chicken korma','Edamame'],
+  whey:['Whey protein powder'],avo:['Avocado'],sau:['Chicken sausage','Hot dog'],oil:['Oil or ghee','Butter'],
+  none:['Soya chunks, dry','Sugar','Honey','Jaggery','Onion','Lemon juice','Olives','Pickle, Indian','Mayonnaise','Tahini','Cream','Cream cheese','Dates','Raisins','Dried apricots','Coconut, fresh','Hummus','Black coffee or tea','Milk tea, no sugar','Milk tea with sugar','Coconut water','Instant noodles, dry','Protein bar','Diet cola','Condensed milk','Jam','Custard','Popcorn, plain','Rice cake','Rusk','Croissant','Cappuccino, no sugar','Coconut chutney','Tzatziki','Pachadi','Rasam','Tomato soup','Sweetcorn soup','Chicken soup','Quail egg','Cheese, cheddar','Cheese slice, processed','Feta cheese']
+});
+const roleOf=f=>{if(f[6])return'none';if(KR[f[0]])return KR[f[0]];const p=f[2]*4/(f[1]||1),c=(f[4]||0)*4/(f[1]||1);return f[1]<25?'none':p>=.32?'main':c>=.65?'carb':'dish'};
+const pantryAll=()=>doc('pantry')?.l||[],pantry=()=>pantryAll().filter(x=>!x.o),foodNamed=n=>allFoods().find(f=>f[0]===n);
+const capd=s=>{s=s.trim();return s?s[0].toUpperCase()+s.slice(1):s};
+/* one typed word or phrase to a food, a seasoning, or nothing */
+const NOPE=new Set(['raw','frozen','whole','boneless','organic','box','bottle','tin','tray','jar','tub','i','have','got','bought','buy','extra','more','some','also','at','home','fresh','little','bit','lot','full','left','dozen']);
+const kwords=t=>wordsOf(t).filter(w=>!NOPE.has(w)&&!SKIP.has(w));
+function exactGroc(q){
+  if(!q.length)return null;const s=q.join(' ');if(GROC[s])return{f:GROC[s]};if(SEASON.includes(s))return{s:1};
+  const L=allFoods(),e=L.find(f=>wordsOf(f[0]).join(' ')===s);if(e)return{f:e[0]};
+  if(ALIAS[s])return{f:ALIAS[s]};
+  const h=L.find(f=>wordsOf(f[0].split(',')[0]).join(' ')===s);return h?{f:h[0]}:null;
+}
+function parsePantry(t){
+  const out=[],add1=(r,q)=>out.push(r?.f?{n:r.f,f:r.f}:r?.s?{n:capd(q.join(' ')),s:1}:{n:capd(q.join(' '))});
+  for(const s of t.replace(/\s+/g,' ').replace(/\b(almonds|coconuts) milk\b/gi,'$1, milk').split(/\s*(?:,|;|\.(?!\d)|\+|&|\band\b|\balso\b)\s*/i)){
+    if(!/\p{L}/u.test(s))continue;const q=kwords(amount(s).t);if(!q.length)continue;
+    const x=exactGroc(q);if(x){add1(x,q);continue}
+    /* no commas, as when she speaks: take the longest names that fit */
+    const got=[];let miss=[],all=true;
+    for(let i=0;i<q.length;){let hit=0;for(let n=Math.min(3,q.length-i);n&&!hit;n--){const w=q.slice(i,i+n);if(n===1&&(/^\d/.test(w[0])||UN[w[0]])){hit=1;break}const r=exactGroc(w);if(r){if(miss.length){got.push([null,miss]);miss=[]}got.push([r,w]);hit=n}}if(!hit){miss.push(q[i]);all=false;hit=1}i+=hit}
+    if(miss.length)got.push([null,miss]);
+    if(all&&got.length){got.forEach(a=>add1(...a));continue}
+    const f=findFood(q.join(' '));if(f){add1({f:f[0]},q);continue}
+    for(const[r,w]of got){const z=r||(got.length>1&&findFood(w.join(' ')));add1(z?.f||z?.s?z:z?{f:z[0]}:null,w)}
+  }
+  return out;
+}
+function addPantry(l){
+  const a=clone(pantryAll());let n=0,back=0;
+  for(const x of l){const y=a.find(z=>x.f?z.f===x.f:z.n.toLowerCase()===x.n.toLowerCase());if(y){if(y.o){delete y.o;back++}continue}if(a.length>=200)break;a.push({id:uidn('g')+a.length,n:x.n.slice(0,60),...(x.f?{f:x.f}:{}),...(x.s?{s:1}:{})});n++}
+  if(n||back)put('pantry',{l:a});return n+back;
+}
+/* ---------- working out a plate ---------- */
+const kRange=(f,r,snack)=>{
+  const u=unitsOf(f),pc=u.piece||u.slice,sv=servOf(f),R=(a,b,s)=>{const o=[];for(let x=a;x<=b+.01;x+=s)o.push(Math.round(x));return o};
+  if(r==='main'){if(f[0]==='Boiled egg')return snack?[50,100]:[100,150];if(f[0]==='Egg white, boiled')return R(100,200,pc||33);if(snack)return f[1]>=200?[30,50]:[80,100,120];return f[1]>=230?R(50,130,10):f[2]*4/f[1]>=.45?R(80,200,10):R(100,300,25)}
+  if(r==='carb'){if(pc&&pc<=120){const m=Math.max(1,Math.min(5,Math.floor(420/(pc*f[1]/100))));return R(pc,pc*m,pc)}return R(50,Math.min(250,42e3/f[1]),25)}
+  if(r==='dish')return R(150,400,25);
+  if(r==='bowl')return[30,40,50,60];
+  if(r==='dairy')return[150,200,250];if(r==='nut')return f[1]<450?[20,30]:[10,15,20];if(r==='whey')return[15,30];
+  if(r==='fruit')return[Math.min(200,sv)];if(r==='avo')return[50];if(r==='sau')return[50,80];if(r==='veg')return[f[1]<45?150:100];if(r==='oil')return[5];return[sv];
+};
+function kSolve(items,T,tp,cc,cap,snack){
+  const V=items.map(([f,r])=>kRange(f,r,snack));let best=null;
+  const go=(i,g,k,p,c)=>{if(k>cap)return;if(i===items.length){const s=4*((k-T)/T)**2+(tp?1.5*Math.max(0,(tp-p)/tp)**2:0)+Math.max(0,(c-cc)/Math.max(15,cc))*1.2;if(!best||s<best.s)best={s,g:[...g],k,p,c};return}const f=items[i][0];for(const x of V[i])go(i+1,[...g,x],k+x*f[1]/100,p+x*f[2]/100,c+x*(f[4]||0)/100)};
+  go(0,[],0,0,0);return best&&{...best,items};
+}
+let kSnack=false,kPage=0,kShown=[];
+function kBudget(){const p=P(),c=calc(p),e=eaten(logDay),h=FAST[p.fast][1],left=c.kcal-e.k,share=kSnack?.12:h&&h<=6?.42:.34;
+  return{c,left,T:Math.min(left,c.kcal*share),tp:c.p1?Math.min(Math.max(c.p1*.12,c.p1-e.p),c.p1*share):null,cc:(styOf()==='lower'?.65:1)*(p.h.includes('ir')||p.h.includes('pcos')?.85:1.1)*(c.carb||c.kcal*.45/4)*share}}
+function kIdeas(){
+  const b=kBudget();if(b.left<100||b.c.organ)return[];
+  const B={};for(const x of pantry()){const f=x.f&&foodNamed(x.f);if(f&&has(f[4]))(B[roleOf(f)]??=[]).push(f)}
+  const g=r=>B[r]||[],one=(a,i)=>a.length?a[i%a.length]:null,C=[],cap=Math.min(b.left+25,b.T*1.15),had=new Set((day(logDay).foods||[]).map(x=>x.n));
+  const tryIt=(it,cost=0)=>{it=it.filter(x=>x[0]);const r=kSolve(it,b.T,b.tp,b.cc,cap,kSnack);if(r)C.push({...r,s:r.s+cost+it.reduce((a,x)=>a+styCost(x[0][0]),0)+(had.has(it[0][0][0])?.1:0)})};
+  if(kSnack){
+    g('dairy').forEach((d,i)=>{tryIt([[d,'dairy'],[one(g('fruit'),i),'fruit']]);tryIt([[d,'dairy'],[one(g('nut'),i),'nut']],.05)});
+    g('fruit').forEach((f,i)=>tryIt([[f,'fruit'],[one(g('nut'),i),'nut']],.05));
+    g('main').filter(f=>/egg|Paneer|Halloumi|Labneh|Mozzarella|Edamame|Tuna in/i.test(f[0])&&!/curry|roast/i.test(f[0])).forEach((m,i)=>tryIt([[m,'main'],[one(g('veg').filter(v=>v[1]<45&&!/cooked/.test(v[0])),i),'veg']]));
+    if(!C.length)g('nut').forEach(n=>tryIt([[n,'nut']],.2));
+  }else{
+    const vg=g('veg'),light=vg.filter(v=>v[1]<45),oil=g('oil')[0];let n=0;
+    g('main').slice(0,16).forEach((m,i)=>(g('carb').length?g('carb').slice(0,12):[null]).forEach((c,j)=>{const v=one(vg,i+j),w=vg.length>1&&one(light.filter(x=>x!==v),i+j+1),wet=/curry|masala|butter|korma|roast|fry|fried|dal |sambar|stew|omelette|makhani/i.test(m[0])&&!/cooked/.test(m[0]);tryIt([[m,'main'],[v,'veg'],[w||null,'veg'],[c,'carb'],[wet?null:oil,'oil'],[!wet&&!oil&&m[1]*1<220?g('avo')[0]:null,'avo'],[m[2]*4/m[1]<.32&&m[1]<200&&(m[4]||0)>9?one(g('dairy').filter(x=>/Curd|yogurt/i.test(x[0])),i):null,'dairy']],(v?0:.12)+(c?0:.05))}));
+    g('dish').slice(0,12).forEach((d,i)=>tryIt([[d,'dish'],[one(light.length?light:vg,i),'veg'],[one(g('dairy').filter(x=>/Curd|yogurt/i.test(x[0])),i),'dairy']],.06));
+    g('sau').forEach((m,i)=>tryIt([[m,'sau'],[one(vg,i),'veg'],[g('main').find(f=>f[0]==='Boiled egg'),'main'],[one(g('carb'),i),'carb']],.5));
+    g('bowl').forEach((o,i)=>g('dairy').forEach((d,j)=>tryIt([[o,'bowl'],[d,'dairy'],[one(g('fruit'),i+j),'fruit'],[one(g('nut'),i+j),'nut'],[g('whey')[0],'whey']],/Corn/.test(o[0])?.6:.04)));
+    if(!g('main').length)g('carb').slice(0,8).forEach((c,i)=>tryIt([[c,'carb'],[one(vg,i),'veg'],[one(g('dairy').filter(x=>/Curd|yogurt|Cottage/i.test(x[0])),i),'dairy']],.15));
+  }
+  /* nothing too small to be a meal, then the best first, but never the same plate over and over */
+  let L=C.filter(x=>x.k>=b.T*(kSnack?.4:.55)&&x.s<2.5);const o=[],u={};
+  while(L.length&&o.length<12){let k=0,z=1e9;L.forEach((x,i)=>{const s=x.s+x.items.reduce((a,[f,r],q)=>a+(u[f[0]]||0)*(q===0?.3:r==='carb'?.1:.02),0);if(s<z){z=s;k=i}});const x=L.splice(k,1)[0];o.push(x);x.items.forEach(([f])=>u[f[0]]=(u[f[0]]||0)+1)}
+  return o;
+}
+const half=n=>{const r=Math.round(n*2)/2,w=Math.floor(r);return(w||'')+(r-w?'½':'')||'0'};
+function qtyOf(f,g){const u=unitsOf(f),few=(n,a)=>`${half(n)} ${n>1.2?a+(a==='piece'||a==='slice'||a==='cup'||a==='egg'?'s':''):a}`;
+  if(f[0]==='Oil or ghee'||f[0]==='Butter')return'1 teaspoon';if(f[0]==='Boiled egg')return few(g/50,'egg');
+  if(u.slice&&g/u.slice>=.75)return few(g/u.slice,'slice');if(u.piece&&u.piece<25&&g/u.piece>=2)return'about '+Math.round(g/u.piece)+' pieces';if(u.piece&&g/u.piece>=.45&&roleOf(f)!=='main'&&!(roleOf(f)==='veg'&&/cooked/.test(f[0])))return few(g/u.piece,'piece');
+  if(u.cup&&g/u.cup>=.4)return'about '+few(g/u.cup,'cup');if(u.glass&&g/u.glass>=.5)return'about '+half(g/u.glass)+' glass';if(u.scoop)return few(g/u.scoop,'scoop');return''}
+const kLog=x=>x.items.map(([f],i)=>mk1(f,x.g[i]));
+const short=f=>f[0].replace(/, (cooked|boiled|raw|peeled|grilled|dry|plain|whole milk|low fat|full fat|roasted|drained|no dressing)$/,'').replace(/^Boiled egg$/,'Eggs');
+const kTitle=x=>{const o=r=>['sau','main','dish','bowl','carb'].indexOf(r)+1||9,n=x.items.filter(i=>i[1]!=='oil').sort((a,b)=>kSnack?0:o(a[1])-o(b[1])).slice(0,3).map(i=>short(i[0]));const s=n.map((a,i)=>i?a[0].toLowerCase()+a.slice(1):a);return s.length>1?s.slice(0,-1).join(', ')+' and '+s.at(-1):s[0]};
+function ideaCard(x,i){
+  const l=kLog(x),s=q=>l.reduce((a,z)=>a+(+z[q]||0)*z.g/100,0),pre=P().h.some(a=>a==='ir'||a==='pcos'),cb=x.items.find(a=>a[1]==='carb');
+  return`<article class="kd"><h3>${esc(kTitle(x))}</h3>${l.map((z,j)=>{const q=qtyOf(x.items[j][0],z.g);return`<div class="fi ns"><span>${esc(z.n)}<small><b class="kg">${dec(z.g,0)} g</b>${q?', '+q:''}</small></span><b>${num(z.g*z.k/100)}</b></div>`}).join('')}<div class="kt"><span><span class="num">${num(s('k'))}</span> kcal</span><small>Protein&nbsp;${dec(s('p'),0)}&nbsp;g &nbsp; Carbs&nbsp;${dec(s('c'),0)}&nbsp;g &nbsp; Fat&nbsp;${dec(s('f'),0)}&nbsp;g</small></div>${pre&&cb&&!kSnack&&x.items.length>1?`<p class="soft">Eat the protein and vegetables first, the ${esc(short(cb[0]).toLowerCase())} last.</p>`:''}<div class="row"><button class="b p s" data-a="kate" data-v="${i}">I ate this</button><button class="b g s" data-a="kedit" data-v="${i}">Change grams</button></div></article>`;
+}
+function ideasCard(){
+  const have=pantry(),b=kBudget(),w=winOn(today()),n=new Date(),m=n.getHours()*60+n.getMinutes(),R=new Set(have.map(x=>x.f&&foodNamed(x.f)).filter(Boolean).map(roleOf));
+  const head=`<div class="sp"><h2>What should I eat?</h2>${ic('food')}</div>`;
+  if(!have.length)return`<section class="c s12" id="ideas">${head}${empty('Tell me what is in your kitchen first.','Then I pick meals from it, with the grams and the calories.')}</section>`;
+  if(b.c.organ)return`<section class="c s12" id="ideas">${head}<p style="margin-top:12px">Your doctor sets how much protein, salt and fluid is right for you, so I don't pick meals here. You can still log from your kitchen.</p></section>`;
+  const all=b.left<100?[]:kIdeas(),pages=Math.max(1,Math.ceil(all.length/3));kPage%=pages;kShown=all.slice(kPage*3,kPage*3+3);
+  const need=[];if(!['main','dairy'].some(r=>R.has(r)))need.push('a protein such as eggs, chicken or dal');if(!R.has('veg'))need.push('a vegetable such as cucumber or spinach');if(!R.has('carb')&&!R.has('bowl'))need.push('a filling carb such as rice, chapati or oats');
+  const out=logDay===today()&&w&&(m<w.s||m>=w.e);
+  return`<section class="c s12" id="ideas">${head}<div class="chips" style="margin:16px 0 12px">${[['Full meal',0],['Small snack',1]].map(([t,v])=>`<button data-a="ksn" data-v="${v}" aria-pressed="${+kSnack===v}">${t}</button>`).join('')}</div>${b.left<100?`<p>${b.left>=0?'You have eaten nearly all of today’s '+num(b.c.kcal)+' kcal.':'You are past today’s '+num(b.c.kcal)+' kcal. No punishment, and no skipped meals tomorrow.'} If you are truly hungry, have cucumber, a boiled egg or a bowl of plain curd.</p>`:`<p class="soft">You have ${num(b.left)} kcal left${logDay===today()?' today':' on '+nice(logDay)}. ${out?(m<w.s?`Your eating window opens at ${clock(w.s)}, so plan now and eat then.`:`Your eating window closed at ${clock(w.e)}. If you feel weak, shaky or unwell, eat.`):'These fit inside it.'} <b>You don't have to fill your stomach. Eat slowly, and stop when you are nearly full.</b></p>${kShown.length?`<div class="kg3">${kShown.map(ideaCard).join('')}</div>${pages>1?`<button class="b g" data-a="kmore" style="margin-top:16px">Show me other meals</button>`:''}<p class="soft" style="margin-top:14px">Grams are for food as named, so weigh rice, chicken and dal after cooking. Values are estimates.</p>`:`<p style="margin-top:12px">I can't make a good ${kSnack?'snack':'meal'} from this yet. Add ${need.length?need.slice(0,2).join(' and '):kSnack?'fruit, curd or nuts':'a few more foods'}.</p>`}`}${kShown.length&&need.length&&b.left>=100&&!kSnack?`<div class="noteb" style="margin-top:14px"><p>Next time you shop, buy ${need.join(', and ')}.</p></div>`:''}</section>`;
+}
+let ktx='';
+const QUICK=[['Eggs','Boiled egg'],['Chicken','Chicken breast, grilled'],['Fish','King fish, grilled'],['Dal','Dal, cooked'],['Chickpeas','Chickpeas, cooked'],['Paneer','Paneer'],['Curd','Curd, whole milk'],['Milk','Milk, full fat'],['Rice','Rice, cooked'],['Atta for chapati','Chapati'],['Bread','Bread'],['Oats','Oats, dry'],['Potato','Potato, boiled'],['Cucumber','Cucumber'],['Tomato','Tomato'],['Carrot','Carrot, raw'],['Spinach','Spinach, cooked'],['Okra','Okra, cooked'],['Banana','Banana, peeled'],['Apple','Apple'],['Almonds','Almonds'],['Cooking oil','Oil or ghee']];
+function kitchenCard(){
+  const l=pantry(),gone=pantryAll().filter(x=>x.o),q=QUICK.filter(([,f])=>!pantryAll().some(x=>x.f===f));
+  const nm=x=>x.f&&!foodNamed(x.f)?x.n:x.f?short([x.n]):x.n;
+  return`<section class="c s12" id="kitchen"><div class="sp"><h2>My kitchen</h2>${l.length?`<span class="soft">${l.length} ${l.length===1?'item':'items'}</span>`:''}</div>
+  <form data-kitchen="1"><label class="f">${l.length?'Bought something extra?':'What do you have at home?'}<textarea id="kt" rows="2" maxlength="1500" placeholder="Eggs, chicken, rice, cucumber, curd">${esc(ktx)}</textarea></label><button class="b p" style="margin-top:12px">Add to my kitchen</button></form><p class="soft" id="km" role="status" style="margin-top:8px"></p>
+  ${l.length?`<p class="soft" style="margin:12px 0 10px">Tap an item to log it, or to say it is finished.</p><div class="chips">${l.map(x=>`<button data-a="kitem" data-v="${esc(x.id)}">${esc(nm(x))}${!x.s&&!(x.f&&foodNamed(x.f))?' <small class="soft">needs a look</small>':''}</button>`).join('')}</div>`:''}
+  ${gone.length?`<h3 style="margin:22px 0 10px">Finished, buy again</h3><div class="chips">${gone.map(x=>`<button class="kgone" data-a="kback" data-v="${esc(x.id)}" aria-label="${esc(nm(x))}, bought again">${ic('plus')}${esc(nm(x))}</button>`).join('')}</div><p class="soft" style="margin-top:8px">Tap one when you have bought it. <button class="kclr" data-a="kclr">Clear this list</button></p>`:''}
+  ${q.length?`<details data-kq="1" ${l.length&&!kqOpen?'':'open'} style="margin-top:20px"><summary>Quick add, just tap</summary><div class="chips" style="margin-top:12px">${q.map(([t,f])=>`<button data-a="kquick" data-v="${esc(f)}">${ic('plus')}${t}</button>`).join('')}</div></details>`:''}</section>`;
+}
+let kqOpen=false;
+document.addEventListener('click',e=>{const d=e.target.closest?.('summary')?.parentNode;if(d?.dataset.kq)kqOpen=!d.open},true);
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='kt')ktx=t.value;if(t.name==='kgr'){const k=$('#kl'),f=foodNamed(k.dataset.f);k.innerHTML=tiles(mk1(f,+t.value))}});
+function kSubmit(){
+  const l=parsePantry(ktx);if(!l.length){say('#km','Type a food, such as eggs.');return}
+  const n=addPantry(l),bad=l.filter(x=>!x.f&&!x.s).map(x=>x.n);ktx='';kPage=0;render();
+  say('#km',(n?`${n} ${n===1?'item':'items'} added.`:'You already have that.')+(bad.length?` I don't know ${bad.join(', ')} yet. Tap it to fix it.`:''));
+}
+const kSet=(id,f)=>{const a=clone(pantryAll()),i=a.findIndex(x=>x.id===id);if(i<0)return;f(a,i);put('pantry',{l:a})};
+Object.assign(A2,{
+  ksn(b){kSnack=b.dataset.v==='1';kPage=0;render()},kmore(){kPage++;render();$('#ideas').scrollIntoView({behavior:still.matches?'auto':'smooth'})},
+  kquick(b){kqOpen=true;addPantry([{n:b.dataset.v,f:b.dataset.v}]);render()},
+  kback(b){kSet(b.dataset.v,(a,i)=>delete a[i].o);render();toast('Back in your kitchen')},
+  kclr(){put('pantry',{l:pantry()});render()},
+  kgone(b){kSet(b.dataset.v,(a,i)=>a[i].o=1);sheet.close();render();toast('Moved to your buy again list')},
+  krm(b){kSet(b.dataset.v,(a,i)=>a.splice(i,1));sheet.close();render()},
+  kfix(b){const f=b.dataset.f;kSet(b.dataset.v,(a,i)=>{if(a.some((x,j)=>j!==i&&x.f===f))a.splice(i,1);else a[i]={id:a[i].id,n:f,f}});sheet.close();render()},
+  kpack(b){const x=pantryAll().find(a=>a.id===b.dataset.v);sheet.close();
+    form(x.n,[{n:'k',l:'Calories in 100 g',type:'number'},{n:'p',l:'Protein in 100 g',type:'number'},{n:'c',l:'Carbs in 100 g',type:'number'},{n:'f',l:'Fat in 100 g',type:'number'}],v=>{const o={};for(const[q,m]of[['k',900],['p',100],['c',100],['f',100]]){o[q]=clampN(v[q],0,m);if(o[q]==null)return'Fill in all four numbers from the packet.'}
+      const l=clone(doc('foods')?.l||[]),z={id:uidn('f')+l.length,n:x.n,...o},i=l.findIndex(a=>a.n.toLowerCase()===x.n.toLowerCase());if(i<0)l.unshift(z);else l[i]=z;put('foods',{l});kSet(x.id,(a,i)=>a[i]={id:x.id,n:x.n,f:x.n})},{sub:'Copy these from the back of the packet.'})},
+  kitem(b){const x=pantryAll().find(a=>a.id===b.dataset.v),f=x.f&&foodNamed(x.f),id=esc(x.id),more=`<button type="button" class="b g" data-a="kgone" data-v="${id}">It's finished</button><button type="button" class="b g" data-a="krm" data-v="${id}">Remove</button>`;
+    if(!f){openSheet(shead(esc(x.n),x.s?'This is on your list, but it is too small to count in your calories.':"I don't know this food yet, so I can't put it in a meal.")+(x.s?'':`<div class="stack" style="margin:16px 0">${closeTo(x.n).map(n=>`<button class="mrow" data-a="kfix" data-v="${id}" data-f="${esc(n)}"><span><b>It is ${esc(n)}</b></span>${ic('right')}</button>`).join('')}<button class="mrow" data-a="kpack" data-v="${id}"><span><b>I have the packet</b><small class="soft">Type its calories, protein, carbs and fat</small></span>${ic('right')}</button></div>`)+`<div class="row" style="margin-top:16px">${more}</div>`);return}
+    form(esc(f[0]),[{n:'kgr',l:'Grams eaten',type:'number',v:servOf(f),a:{min:1,max:3000}}],v=>{if(!(+v.kgr>=1&&+v.kgr<=3000))return'Grams should be between 1 and 3,000.';const z=mk1(f,+v.kgr),go1=logFoods([z],logDay===today()?hhmm():'');setTimeout(()=>{toast(`${f[0]} added, ${num(z.g*z.k/100)} kcal`);go1()},60)},{btn:'Add to my log',sub:f[3]?esc(f[3])+'.':''});
+    $('#sfe').insertAdjacentHTML('beforebegin',`<div id="kl" data-f="${esc(f[0])}" style="margin-top:14px">${tiles(mk1(f,servOf(f)))}</div>`);$('#sf').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px">${more}</div>`)},
+  kate(b){const x=kShown[+b.dataset.v],l=kLog(x),go1=logFoods(l,logDay===today()?hhmm():'');kPage=0;render();toast(`Added, ${num(x.k)} kcal. Stop before you feel full.`);go1()},
+  kedit(b){pend.push(...kLog(kShown[+b.dataset.v]).map(z=>({...z,t:''})));fmsg='';drawPend();const e=$('#ff');e.scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'})}
+});
+/* a small file that only adds: foods, products and reminders. It never replaces a log. */
+function addThings(j){
+  if(!P()){toast('Set up your plan first');return}
+  const d=j.data||{},o=cleanBackup({data:{profile:S.profile,...Object.fromEntries(['pantry','rx','sched','makeup'].filter(k=>d[k]).map(k=>[k,d[k]]))}});if(!o){toast('That file could not be read');return}
+  const f=o.pantry?.v.l||[],x=o.rx?.v.l||[],w=o.sched?.v.own||[],mk=o.makeup?.v.l||[];thg={f,x,w,mk};
+  openSheet(shead('Add these to your app?','Nothing you logged is changed or removed.')+[['My kitchen',f.map(a=>a.f?short([a.f]):a.n)],['Supplements and skincare',x.map(a=>a.n+(a.dy?' ('+freqOf(a)+')':''))],['My day by the clock',w.map(a=>clock(mOf(a.t))+' '+a.n)],['My makeup routine',mk]].filter(a=>a[1].length).map(([t,l])=>`<h3 style="margin:18px 0 6px">${t}</h3><p>${l.map(esc).join(t==='My kitchen'?', ':'<br>')}</p>`).join('')+`<button class="b p" data-a="thadd" style="width:100%;margin-top:22px">Add all of these</button>`);
+}
+let thg=null;
+A2.thadd=()=>{if(!thg)return;const{f,x,w,mk}=thg,same=(a,b)=>a.toLowerCase()===b.toLowerCase();thg=null;let n=addPantry(f);
+  const l=clone(rxAll());let m=0;for(const a of x)if(!l.some(b=>!b.x&&(b.id===a.id||same(b.n,a.n)))){l.push(l.some(b=>b.id===a.id)?{...a,id:uidn('r')+m}:a);m++}if(m)put('rx',{l});n+=m;
+  const c=w.filter(a=>!(sch().own||[]).some(b=>same(b.n,a.n)));if(c.length)setSch(s=>(s.own??=[]).push(...c.map((a,i)=>({...a,id:uidn('o')+i}))));n+=c.length;if(mk.length&&!doc('makeup')){put('makeup',{l:mk});n++}
+  sheet.close();render();toast(n?n+' things added':'You already have all of these')};
+
+/* ================= MY DAY BY THE CLOCK: a time for everything, around the busy hours ================= */
+const SCH0={wake:'07:00',bed:'23:00',b1:'09:00',b2:'19:00',wo:'am'},sch=()=>({...SCH0,...doc('sched')});
+const T5=/^([01]\d|2[0-3]):[0-5]\d$/,mOf=t=>+t.slice(0,2)*60+ +t.slice(3),tOf=m=>{m=((Math.round(m/5)*5)%1440+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+/* minutes since waking, so a bedtime after midnight still comes last */
+const relOf=(s,t)=>(mOf(t)-mOf(s.wake)+1440)%1440;
+const CKS=['Morning','While you are busy','Evening'];
+function clockItems(k,plan){
+  const s=sch(),p=P(),c=calc(p),w=plan?windowOf(p):winOn(k),W0=mOf(s.wake),b1=relOf(s,s.b1),b2=relOf(s,s.b2),bed=relOf(s,s.bed),L=[],rel=m=>((m-W0)%1440+1440)%1440;
+  const put1=(id,m,l,d,o={})=>L.push({id,m:cl(m,0,Math.max(0,bed-(id==='sleep'?0:5))),l,d,...o});
+  const G=c.water?Math.round(c.water/.25):0,ws=[0,Math.max(10,b1-15),b1+(b2-b1)*.2,b1+(b2-b1)*.45,b1+(b2-b1)*.75,b2+5],gl=i=>Math.floor(G/6)+(i<G%6?1:0),gt=n=>n===1?'1 glass':n+' glasses';
+  const rx=(g,q)=>rxDue(k).filter(x=>x.g===g).flatMap(x=>x.w==='both'?[[x.id+':'+q,x.n]]:x.w===q||(x.w==='any'&&q==='am')?[[x.id,x.n]]:[]);
+  const names=l=>l.map(x=>x[1]).join(', '),addRx=(id,m,l,g,q,e)=>{const r=rx(g,q);if(r.length)put1(id,m,l,2,{s:names(r)+(e||''),rx:r.map(x=>x[0])})};
+  put1('wake',0,G?`Wake up, drink ${gt(gl(0))} of water`:'Wake up',5,{g:G?gl(0):0});
+  addRx('skam',10,'Morning skincare','skin','am');put1('face',15,'Face massage and lymph',5,{c:'face',a:'face'});
+  const wt=workout(p,k),wm=+(/(\d+) min$/.exec(wt)||[])[1]||10,wl=/^Rest day/.test(wt)?'Rest day: gentle stretch':'Workout: '+wt.replace(/, \d+ min$/,''),am=s.wo!=='pm'&&b1>=wm+50;
+  if(am)put1('work',25,wl,wm,{c:'work',a:'work'});
+  put1('ready',am?25+wm:Math.min(25,Math.max(20,b1-45)),'Shower and get ready',25);
+  if(w){const m1=rel(w.s),end=rel(w.e%1440)||1440,m2=b2+15<=end-30&&b2+15>m1+60?b2+15:Math.max(m1+90,end-45);
+    put1('eat1',m1,w.h<=4?'Eat your main meal':'Eat your first meal',30,{a:'eat',s:'Stop before you are full'});if(w.h>=6)put1('snack',(m1+m2)/2,'Small snack',10,{a:'snack'});put1('eat2',m2,w.h<=4?'Eat your second, small meal':'Eat dinner',30,{a:'eat',s:'Finish by '+clock(w.e)+'. Stop before you are full'})}
+  else{put1('eat0',Math.max(30,b1-40),'Eat breakfast',15,{a:'eat'});put1('eat1',b1+(b2-b1)*.42,'Eat lunch',30,{a:'eat'});put1('eat2',b2+30,'Eat dinner',30,{a:'eat'})}
+  if(doc('makeup'))put1('makeup',b1-30,'Makeup',10,{a:'makeup'});
+  const at=id=>L.find(x=>x.id===id).m;
+  addRx('spam',at('eat1')+20,'Take your supplements with food','supp','am');put1('walk1',at('eat1')+30,'Walk after your meal',10,{s:p.h.includes('ir')?'It helps your insulin':''});
+  addRx('sppm',at('eat2')+20,'Take your supplements with food','supp','pm');put1('walk2',at('eat2')+35,'Evening walk',25,{s:'Your goal is '+num(stepsOn(p,k))+' steps'});
+  if(G)for(let i=1;i<6;i++)if(gl(i))put1('w'+i,ws[i],`Drink ${gt(gl(i))} of water`,2,{g:gl(i)});
+  if(!am)put1('work',Math.min(at('eat2')+90,bed-100),wl,wm,{c:'work',a:'work'});
+  put1('prep',Math.max(at('eat2')+70,bed-140),'Log your day, plan tomorrow’s meals',10);
+  addRx('skpm',bed-75,'Evening skincare','skin','pm');put1('jr',bed-60,'Write in your journal',10,{a:'jr'});put1('me',bed-90,'Ten minutes only for me',10,{a:'me'});put1('phone',bed-40,'Put your phone away and read',30);put1('sleep',bed,'Lights out',0,{s:'Aim for '+dec(c.sleep)+' hours or more'});
+  for(let i=L.length;i--;)if(L[i].c&&p.off?.includes(L[i].c))L.splice(i,1);
+  for(const x of s.own||[])L.push({id:x.id,l:x.n,d:x.d,m:0,t0:x.t,own:1});
+  return L.map(x=>{const ch=s.t?.[x.id],t=x.t0||(ch&&T5.test(ch)?ch:tOf(W0+x.m)),r=relOf(s,t);return{...x,t,d:s.m?.[x.id]??x.d,r,z:r<b1?0:r<b2?1:2,off:!!s.off?.includes(x.id)}}).sort((a,b)=>a.r-b.r||(a.id==='sleep')-(b.id==='sleep'));
+}
+const ckDone=(k,x)=>{const d=day(k);return x.c?!!d.c?.[x.c]:x.rx?x.rx.every(i=>d.rx?.[i]):!!d.tt?.[x.id]};
+const inMin=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
+function ckNow(){
+  const s=sch(),n=new Date(),r=relOf(s,pad(n.getHours())+':'+pad(n.getMinutes())),bed=relOf(s,s.bed),T=today(),l=clockItems(T).filter(x=>!x.off&&!ckDone(T,x)),q={r,l};
+  if(r>=bed)return{...q,rest:1};q.now=[...l].reverse().find(x=>r>=x.r&&r<x.r+Math.max(20,x.d));q.next=l.find(x=>x.r>r&&x!==q.now);q.late=!inPlan(T)?0:l.filter(x=>x!==q.now&&x.r+Math.max(20,x.d)<=r).length;return q;
+}
+const CKA={face:['Start 5 minutes','cktm'],work:['Show my workout','ckwork'],eat:['What should I eat?','ckeat'],snack:['Pick a snack','cksnack'],jr:['Open my journal','tojr'],makeup:['Show my steps','ckmk'],me:['Pick something','tome']};
+function ckBanner(){
+  const q=ckNow(),x=q.now||q.next;if(q.rest)return`<p class="soft">It's ${clock(new Date().getHours()*60+new Date().getMinutes())}</p><p class="it ckb">The day is done. Sleep now.</p>`;
+  if(!x)return`<p class="it ckb">Everything on your clock is done.</p>`;const a=CKA[x.a];
+  return`<p class="soft">${q.now?`Now, ${clock(mOf(x.t))}`:`Next, at ${clock(mOf(x.t))}, in ${inMin(x.r-q.r)}`}</p><p class="it ckb">${esc(x.l)}</p>${x.s?`<p class="soft">${esc(x.s)}</p>`:''}<div class="row" style="margin-top:16px"><button class="b l s" data-a="ckdo" data-v="${esc(x.id)}">${ic('check')}Done</button>${a?`<button class="b w s" data-a="${a[1]}">${a[0]}</button>`:''}</div>${q.late?`<p class="soft" style="margin-top:14px">${q.late===1?'One earlier thing is':q.late+' earlier things are'} still open. Do ${q.late===1?'it':'one'} when you can, and leave the rest.</p>`:''}`;
+}
+let ckOpen=true;
+function clockCard(k){
+  const s=sch(),T=today(),L=clockItems(k),on=L.filter(x=>!x.off),off=L.filter(x=>x.off),dn=on.filter(x=>ckDone(k,x)).length,cur=k===T?ckNow().now?.id:'',e1=on.find(x=>x.id==='eat1');
+  const row=x=>`<div class="ckr ${x.id===cur?'on':''}"><input type="checkbox" class="tk" id="ck-${esc(x.id)}" data-c="ck" data-k="${k}" data-t="${esc(x.id)}" aria-label="${esc(x.l)}, done" ${ckDone(k,x)?'checked':''}><button data-a="ckedit" data-v="${esc(x.id)}" aria-label="Change ${esc(x.l)}"><time>${clock(mOf(x.t))}</time><span>${esc(x.l)}${x.s||x.d>2?`<small>${[x.d>2?x.d+' min':'',esc(x.s||'')].filter(Boolean).join('. ')}</small>`:''}</span></button></div>`;
+  return`<section class="c in dk s12" id="cknow"><div class="sp"><h2>${k===T?'Do this':'Your day'}</h2>${ic('today')}</div><div id="ckb" style="padding-top:14px">${k===T?ckBanner():`<p class="it ckb">${dn} of ${on.length} done on ${nice(k)}.</p>`}</div></section>
+  <section class="c s12" id="clock"><div class="sp"><h2>My day by the clock</h2><span class="pill">${dn} of ${on.length}</span></div><p class="soft" style="margin:8px 0 14px">Busy from ${clock(mOf(s.b1))} to ${clock(mOf(s.b2))}. Tap anything to change its time.</p><div class="row"><button class="b p s" data-a="ckhours">Change my hours</button><button class="b g s" data-a="ckadd">${ic('plus')}Add my own</button></div>
+  <details class="ckd" data-ck="1" ${ckOpen?'open':''}><summary>${ckOpen?'My timetable':'Show my timetable'}</summary><div class="ck3">${CKS.map((n,z)=>{const l=on.filter(x=>x.z===z);return l.length?`<div><h3>${n}</h3>${z===1?`<p class="soft">Only small things that fit in a break.${e1?.z===1?` Can't eat at ${clock(mOf(e1.t))}? Tap it and pick your break time.`:''}</p>`:''}${l.map(row).join('')}</div>`:''}).join('')}</div>${off.length?`<h3>Turned off</h3><div class="chips" style="margin-top:8px">${off.map(x=>`<button data-a="ckon" data-v="${esc(x.id)}">${ic('plus')}${esc(x.l)}</button>`).join('')}</div>`:''}</details>
+  <div class="noteb ckc"><p><b>Want your iPad to remind you?</b> This app can't ring when it is closed. Your Calendar app can.</p><button class="b g s" data-a="ckics" style="margin-top:12px">Add to my Calendar</button></div></section>`;
+}
+document.addEventListener('click',e=>{const d=e.target.closest?.('summary')?.parentNode;if(d?.dataset.ck){ckOpen=!d.open;d.firstChild.textContent=ckOpen?'My timetable':'Show my timetable'}},true);
+const setSch=f=>{const s=clone(doc('sched')||{});f(s);put('sched',s)};
+function ckTick(k,id,on){
+  const x=clockItems(k).find(a=>a.id===id);if(!x||ckDone(k,x)===on)return;
+  setDay(k,d=>{if(x.c)d.c[x.c]=on;else if(x.rx){d.rx??={};for(const i of x.rx)if(on)d.rx[i]=true;else delete d.rx[i]}else{d.tt??={};if(on)d.tt[id]=true;else delete d.tt[id];if(x.g){d.v.water=cl(Math.round(((+d.v.water||0)+(on?1:-1)*.25*x.g)*100)/100,0,10);auto(d,k)}}});
+  render();if(x.g)toast(on?`${dec(x.g*.25,2)} L added to your water`:`${dec(x.g*.25,2)} L taken off your water`);
+}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.c==='ck')ckTick(t.dataset.k,t.dataset.t,t.checked)});
+const hoursErr=s=>{for(const q of['wake','b1','b2','bed'])if(!T5.test(s[q]||''))return'Fill in all four times.';const a=relOf(s,s.b1),b=relOf(s,s.b2),c=relOf(s,s.bed);return!(a<b)?'Your busy time should end after it starts, and start after you wake up.':!(b<=c)?'Bedtime should come after your busy time.':c<600?'Check your wake-up time and bedtime. That day is too short.':''};
+const icsT=s=>s.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n'),icsD=(k,t)=>k.replace(/-/g,'')+'T'+t.replace(':','')+'00';
+function icsOf(){
+  const p=P(),s=sch(),T=today()<p.start?p.start:today(),end=planEnd(p),L=clockItems(T,1).filter(x=>!x.off),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//2027 Wrap//My day//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:My day'];
+  for(const x of L){const k=mOf(x.t)<mOf(s.wake)?add(T,1):T,m=mOf(x.t)+Math.max(5,x.d),e=m>=1440?add(k,1):k,te=pad(Math.floor(m%1440/60))+':'+pad(m%60),l=x.id==='work'?'Workout':x.rx?x.l:x.l;
+    o.push('BEGIN:VEVENT',`UID:wrap-${x.id}@2027wrap`,'DTSTAMP:'+st,'DTSTART:'+icsD(k,x.t),'DTEND:'+icsD(e,te),`RRULE:FREQ=DAILY;UNTIL=${icsD(add(end,1),'23:59')}`,'SUMMARY:'+icsT(l),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsT(l),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+  /* lines longer than 75 bytes must be folded */
+  return[...o,'END:VCALENDAR',''].flatMap(l=>{const r=[];let c='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>73){r.push(c);c=' ';n=1}c+=ch;n+=b}r.push(c);return r}).join('\r\n');
+}
+Object.assign(A2,{
+  ckdo(b){ckTick(today(),b.dataset.v,true)},
+  cktm(){TM={i:0,run:true};setTm(ft(0));plOpen(0);render()},ckwork(){go('train')},
+  ckeat(){kSnack=false;kPage=0;go('food');$('#ideas').scrollIntoView()},cksnack(){kSnack=true;kPage=0;go('food');$('#ideas').scrollIntoView()},
+  ckhours(){const s=sch(),d=doc('sched'),tm=(n,l)=>({n,l,type:'time',v:s[n]});form('My hours',[tm('wake','I wake up at'),tm('b1','I am busy from'),tm('b2','I am free again at'),tm('bed','I go to bed at'),{n:'wo',l:'I want to work out',type:'select',o:['Before my busy time','In the evening'],v:s.wo==='pm'?'In the evening':'Before my busy time'}],v=>{const e=hoursErr(v);if(e)return e;setSch(o=>{for(const q of['wake','b1','b2','bed'])o[q]=v[q];o.wo=v.wo==='In the evening'?'pm':'am'});const z=sch(),h=(1440-relOf(z,z.bed))/60;setTimeout(()=>toast(h<calc(P()).sleep?`That leaves only ${dec(h)} hours of sleep. Try an earlier bedtime.`:'Your timetable moved to fit'),60)},{sub:'Everything moves to fit around this. Times you set yourself stay where you put them.',del:d&&(d.t||d.m||d.off)&&(()=>setSch(o=>{delete o.t;delete o.m;delete o.off})),delText:'Use suggested times'})},
+  ckedit(b){const id=b.dataset.v,x=clockItems(logDay).find(a=>a.id===id);form(esc(x.l),[...(x.own?[{n:'n',l:'What is it?',v:x.l,a:{maxlength:60}}]:[]),{n:'t',l:'Time',type:'time',v:x.t},...(id==='sleep'?[]:[{n:'d',l:'Minutes',type:'number',v:x.d,a:{min:1,max:600}}])],v=>{
+      if(!T5.test(v.t))return'Pick a time.';if(id!=='sleep'&&!(+v.d>=1&&+v.d<=600))return'Minutes should be between 1 and 600.';if(x.own&&!v.n)return'Give it a name.';
+      setSch(o=>{if(x.own){const y=o.own.find(a=>a.id===id);y.n=v.n;y.t=v.t;y.d=Math.round(v.d);return}if(v.t!==x.t){(o.t??={})[id]=v.t}if(v.d!=null&&+v.d!==x.d)(o.m??={})[id]=Math.round(v.d)});
+      const w=winOn(logDay);if(w&&/^(eat|snack)/.test(id)){const r=(mOf(v.t)-w.s+1440)%1440;if(r>=w.h*60)setTimeout(()=>toast(`That is outside your eating window, ${clock(w.s)} to ${clock(w.e)}`),60)}
+    },{sub:x.s?esc(x.s):'',delText:x.own?'Delete':'Turn this off',del:()=>setSch(o=>{if(x.own)o.own=o.own.filter(a=>a.id!==id);else o.off=[...new Set([...(o.off||[]),id])]})})},
+  ckon(b){setSch(o=>o.off=(o.off||[]).filter(a=>a!==b.dataset.v));render()},
+  ckadd(){form('Add to my day',[{n:'n',l:'What do you want to do?',a:{maxlength:60,placeholder:'Call my mother'}},{n:'t',l:'Time',type:'time',v:'20:00'},{n:'d',l:'Minutes',type:'number',v:15,a:{min:1,max:600}}],v=>{if(!v.n)return'Give it a name.';if(!T5.test(v.t))return'Pick a time.';if(!(+v.d>=1&&+v.d<=600))return'Minutes should be between 1 and 600.';if((sch().own||[]).length>=40)return'That is already 40 of your own. Delete one first.';setSch(o=>(o.own??=[]).push({id:uidn('o'),n:v.n.slice(0,60),t:v.t,d:Math.round(v.d)}))},{sub:'It comes back every day at this time.'})},
+  async ckics(){try{if(await saveFile('my-day.ics',new Blob([icsOf()],{type:'text/calendar'})))toast('Open the file and tap Add All')}catch{toast('The calendar file was not saved')}}
+});
+function cleanSched(v){
+  const s={};for(const q of['wake','b1','b2','bed'])if(T5.test(v[q]))s[q]=v[q];if(hoursErr({...SCH0,...s}))for(const q of['wake','b1','b2','bed'])delete s[q];if(v.wo==='pm')s.wo='pm';
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x).filter(([k])=>/^\w{1,24}$/.test(k)&&k!=='__proto__'):[],t=obj(v.t).filter(x=>T5.test(x[1])),m=obj(v.m).filter(x=>+x[1]>=1&&+x[1]<=600).map(([k,n])=>[k,+n]);
+  if(t.length)s.t=Object.fromEntries(t);if(m.length)s.m=Object.fromEntries(m);if(Array.isArray(v.off))s.off=v.off.map(String).filter(x=>/^\w{1,24}$/.test(x)).slice(0,60);
+  if(Array.isArray(v.own))s.own=v.own.filter(x=>x&&x.n&&/^\w{1,24}$/.test(x.id)&&T5.test(x.t)&&+x.d>=1&&+x.d<=600).slice(0,40).map(x=>({id:x.id,n:String(x.n).slice(0,60),t:x.t,d:+x.d}));return s;
+}
+/* keep "Do this" up to date while the app is open */
+let ckMin='';setInterval(()=>{const m=hhmm();if(m===ckMin)return;ckMin=m;const e=$('#ckb');if(!e||view!=='today'||logDay!==today()||e.contains(document.activeElement))return;e.innerHTML=ckBanner();const c=ckNow().now?.id;$$('.ckr').forEach(r=>r.classList.toggle('on',r.firstChild.dataset.t===c))},5000);
+
+/* ================= FASTING FROM WHEN I REALLY STOPPED EATING, AND WATER FASTS ================= */
+const HR=36e5,planH=()=>FAST[P().fast][1],fasts=()=>doc('fast')?.l||[],opensAt=x=>x.e||x.s+x.h*HR,dMin=t=>{const d=new Date(t);return d.getHours()*60+d.getMinutes()};
+const tm12=t=>clock(dMin(t)),dayWord=t=>{const k=iso(new Date(t)),T=today();return k===T?'today':k===add(T,1)?'tomorrow':k===add(T,-1)?'yesterday':'on '+nice(k)};
+/* the window closes after the plan's eating hours, and at least an hour before bed */
+function closesAt(x){const o=opensAt(x),h=planH()||10,s=sch(),b=new Date(o),bm=mOf(s.bed),k=iso(b);const bed=D(k);bed.setMinutes(bm<mOf(s.wake)?bm+1440:bm);return Math.max(o+2*HR,Math.min(o+h*HR,+bed-HR))}
+/* the eating window for one day: from the real stop time when there is one, else from the plan */
+function winOn(k){const p=P(),x=[...fasts()].reverse().find(a=>iso(new Date(opensAt(a)))===k);if(!x)return windowOf(p);const s=dMin(opensAt(x)),h=(closesAt(x)-opensAt(x))/HR;return{s,h,e:Math.round(s+h*60),real:1}}
+function fastState(){
+  const n=Date.now(),x=fasts().at(-1),p=P();
+  if(x){const o=opensAt(x),c=closesAt(x),w={s:dMin(o),h:(c-o)/HR,e:dMin(c)},m=dMin(n)+new Date(n).getSeconds()/60;
+    if(n<o)return{w,m,open:false,left:(o-n)/6e4,x,real:1,from:x.s,to:o};
+    if(n<c&&(x.w||planH()))return{w,m,open:true,left:(c-n)/6e4,x,real:1,to:c}}
+  const w=windowOf(p);if(!w)return null;const d=new Date(n),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60,r=(m-w.s+1440)%1440,open=r<w.h*60;return{w,m,open,left:open?w.h*60-r:1440-r};
+}
+const wfBlocked=()=>{const p=P();return medStop(p)||(p.h.includes('meds')?'You take medicine that lowers blood sugar, so a longer fast could drop it dangerously low. Ask your doctor first.':p.h.includes('organ')?'With a kidney or heart condition, ask your doctor before any longer fast.':bmi(lastWeight(),p.cm)<20?'Your weight is already low for your height, so longer fasts are switched off.':'')};
+const lastDayFast=()=>fasts().filter(x=>x.w&&x.h===24&&(x.e||x.s+x.h*HR)-x.s>20*HR&&Date.now()-x.s<7*864e5).at(-1);
+function fastCard(){
+  const f=fastState(),p=P(),wf=f?.x?.w&&!f.open,h=planH();
+  const btn=`<div class="row" style="margin-top:18px">${f&&!f.open&&f.real?`<button class="b l s" data-a="feat">I'm eating now</button><button class="b w s" data-a="fstop">Change stop time</button>`:h?`<button class="b l s" data-a="fstop">I stopped eating</button>`:''}${wf?'':`<button class="b w s" data-a="wfast">Water fast</button>`}</div>`;
+  if(!f)return`<section class="c te dk s12" id="fastc"><div class="sp"><h2>Fasting</h2>${ic('clock')}</div><p class="it" style="font-size:32px;margin:14px 0 8px">Regular meals, no clock.</p><p class="soft">You chose no fasting. Change it in your plan.</p>${btn}</section>`;
+  const a=((f.w.s%1440)+1440)%1440/14.4,l=f.w.h/.24,seg=(x,w)=>`<i style="position:absolute;top:0;bottom:0;left:${x}%;width:${w}%;background:var(--lime);border-radius:9px"></i>`;
+  return`<section class="c te dk s12" id="fastc"><div class="sp"><h2 id="fst">${fsT(f)}</h2><span class="pill">${wf?f.x.h+' h':p.fast==='none'?'Water fast':p.fast}</span></div>
+  <div style="padding:12px 0 18px"><div class="num cd" id="fcd">${cdText(f.left)}</div><p class="it" id="fsb" style="font-size:22px;margin-top:8px">${f.open?'until it closes':'until your next meal'}</p></div>
+  ${f.real?`<p style="margin-bottom:14px">${f.open?`You can eat until <b>${tm12(f.to)}</b>. Stop before you feel full.`:`You stopped at <b>${tm12(f.from)}</b> ${dayWord(f.from)}. Eat again at <b>${tm12(f.to)}</b> ${dayWord(f.to)}.`}</p>`:`<p style="margin-bottom:14px">These are your plan's times. Finished eating? Tap the button, and your next meal is worked out from the real time.</p>`}
+  <div style="position:relative;height:12px;border-radius:9px;background:#ffffff24">${a+l>100?seg(a,100-a)+seg(0,a+l-100):seg(a,l)}<b id="fnw" style="position:absolute;top:-5px;width:3px;height:22px;border-radius:3px;background:#fff;left:calc(${f.m/14.4}% - 1px)"></b></div>
+  <div class="sp soft" style="margin-top:12px"><span>Eat from ${clock(f.w.s)}</span><span>to ${clock(f.w.e)}</span></div>${btn}<p class="soft" style="margin-top:14px">${wf?`Water, black coffee and plain tea only. When you eat again, start small, then have a proper meal. Eat at least ${num(floorOf(p))} kcal before bed. `:''}Shaky, faint or confused? Eat now, then speak to your doctor.</p></section>`;
+}
+const fsT=f=>f.open?'Eating window is open':f.x?.w?'Water fast':'Fasting now';
+/* a clock time to a moment: today, or yesterday if it has not come yet */
+const stopMs=t=>{const d=new Date();d.setHours(+t.slice(0,2),+t.slice(3),0,0);if(+d>Date.now()+6e4)d.setDate(d.getDate()-1);return+d};
+const putFast=l=>put('fast',{l:l.sort((a,b)=>a.s-b.s).slice(-80)});
+const WFH=[[16,'A good first one'],[18,'The same as an 18:6 day'],[20,'Hard. Only if 18 feels easy'],[24,'Dinner to dinner. Once a week at most']];
+Object.assign(A2,{
+  fstop(){const x=fasts().at(-1),act=x&&Date.now()<opensAt(x)?x:null,lf=(day(today()).foods||[]).map(a=>a.t).filter(t=>t&&t<=hhmm()).sort().at(-1),H=act?act.h:24-planH();
+    form('When did you stop eating?',[{n:'t',l:'I finished my last bite at',type:'time',v:act?hhmmOf(act.s):lf||hhmm()}],v=>{if(!T5.test(v.t))return'Pick a time.';const s=stopMs(v.t);if(Date.now()-s>=H*HR)return`That is more than ${H} hours ago, so your eating window is already open.`;
+      putFast([...fasts().filter(a=>a!==act&&a.s!==s),{s,h:H,...(act?.w?{w:1}:{})}]);const o=s+H*HR;setTimeout(()=>toast(`Next meal at ${tm12(o)} ${dayWord(o)}`),60)},{btn:'Work out my next meal',sub:`Your plan fasts for ${H} hours after this. Water, black coffee and plain tea are fine.`,del:act&&(()=>putFast(fasts().filter(a=>a!==act))),delText:'Remove'})},
+  feat(){const l=clone(fasts()),x=l.at(-1);if(!x)return;const early=Date.now()<x.s+x.h*HR;x.e=Date.now();putFast(l);render();toast(early?`That's okay. Your window is open until ${tm12(closesAt(x))}`:'Enjoy your meal')},
+  wfast(){const no=wfBlocked(),d=lastDayFast();
+    openSheet(shead('Water fast','Only water, black coffee without sugar and plain tea, for a set time.')+(no?`<p style="margin-top:16px">${no}</p>`:`<div class="noteb" style="margin:16px 0;background:var(--tint)"><p>It does not burn more fat than eating the same calories on normal days. It is simply another way to eat less, so pick it only if it feels easy.</p></div><label class="f">I finished my last bite at<input type="time" id="wft" value="${hhmm()}"></label><div class="stack" style="margin-top:14px">${WFH.map(([h,t])=>{const off=h===24&&d;return`<button class="mrow" data-a="wfgo" data-v="${h}" ${off?'disabled':''}>${ic('drop')}<span><b>${h} hours</b><small class="soft">${off?'You did one in the last 7 days. Wait until '+nice(add(iso(new Date(d.s)),7))+'.':t}</small></span></button>`}).join('')}</div><ul class="list" style="margin-top:18px"><li>Stop and eat if you feel faint, shaky, confused, or your heart races. Stopping is not failing.</li><li>Not while pregnant, not when ill, and not with medicine that lowers blood sugar.</li><li>You still eat every day. This app stops at 24 hours, because longer fasts need a doctor.</li></ul><p class="err" id="wfe" role="alert"></p>`))},
+  wfgo(b){const h=+b.dataset.v,t=$('#wft').value;if(!T5.test(t)){say('#wfe','Pick a time.');return}const s=stopMs(t);if(Date.now()-s>=h*HR){say('#wfe',`That is more than ${h} hours ago.`);return}if(wfBlocked()||(h===24&&lastDayFast()))return;const l=fasts(),x=l.at(-1);putFast([...l.filter(a=>!(a===x&&Date.now()<opensAt(a))&&a.s!==s),{s,h,w:1}]);sheet.close();render();toast(`Eat again at ${tm12(s+h*HR)} ${dayWord(s+h*HR)}`)}
+});
+const hhmmOf=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const cleanFast=v=>({l:v.l.filter(x=>x&&Number.isFinite(+x.s)&&+x.s>0&&+x.s<Date.now()+864e5&&+x.h>=4&&+x.h<=24).map(x=>({s:+x.s,h:+x.h,...(x.w?{w:1}:{}),...(+x.e>=+x.s&&+x.e<=+x.s+30*HR?{e:+x.e}:{})})).sort((a,b)=>a.s-b.s).slice(-80)});
+/* ================= WAYS OF EATING THAT HELP INSULIN RESISTANCE ================= */
+const STY={
+  plate:['Balanced plate','Half vegetables, a quarter protein, a quarter carbs. The easiest one to keep.',['Vegetables at every meal','Eggs, chicken, fish, dal','A small portion of rice or chapati'],['Sweets and sugary drinks','A second plate of rice'],[]],
+  gi:['Low GI','Carbs that turn into sugar slowly, so your insulin has less to do.',['Oats, dal, chickpeas, beans','Whole fruit such as apple and berries','Basmati or parboiled rice, small portion'],['Cornflakes, white bread, juice','Large plates of white rice'],[[/Oats|Dal|Chickpeas|Rajma|Green gram|Quinoa|Barley|Bulgur|Sweet potato/,-.25],[/Cornflakes|^Bread|Naan|Khubz|Potato, boiled|Bun|Bagel|^Rice, cooked|Ghee rice|Parotta/,.3]]],
+  med:['Mediterranean','Fish, vegetables, beans, nuts and olive oil. One of the best studied ways to eat.',['Fish two or three times a week','Olive oil, nuts, avocado','Beans, vegetables, fruit'],['Sausage and processed meat','Butter and sweets'],[[/bream|Salmon|Sardines|King fish|Tuna|Mackerel|Cod|Tilapia|Chickpeas|Dal|Avocado/,-.3],[/sausage|Beef|Hot dog|Butter/i,.3]]],
+  dash:['DASH','Made for blood pressure, and it helps insulin too. Low salt, plenty of vegetables and fruit.',['Vegetables, fruit, plain curd','Chicken, fish, beans, unsalted nuts','Whole grains'],['Salty snacks, pickles, sausage','Processed cheese'],[[/Curd|yogurt|Chicken breast|bream|King fish|Dal|Chickpeas/,-.15],[/sausage|Cheese|Halloumi|Pickle|Beef|Hot dog/i,.35]]],
+  lower:['Lower carb, not keto','Fewer carbs, more protein and vegetables. You still eat rice, only less of it.',['Eggs, chicken, fish, paneer','Two kinds of vegetables','Nuts, seeds, avocado'],['More than half a cup of rice at a meal','Bread and cereal'],[[/Cornflakes|Muesli|Granola/,.6]]]
+};
+const styOf=()=>STY[P().style]?P().style:'plate',styCost=n=>STY[styOf()][4].reduce((a,[r,c])=>a+(r.test(n)?c:0),0);
+function styleCard(){
+  const v=styOf(),s=STY[v],ir=P().h.some(x=>x==='ir'||x==='pcos'),li=(t,l)=>`<div><h3 style="margin-bottom:8px">${t}</h3><ul class="list">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  return`<section class="c s12" id="style"><h2>${ir?'Ways of eating for insulin resistance':'My way of eating'}</h2><p class="soft" style="margin:8px 0 14px">Pick one. Your meal ideas change to match it.</p><div class="chips">${Object.entries(STY).map(([k,x])=>`<button data-a="sty" data-v="${k}" aria-pressed="${k===v}">${x[0]}</button>`).join('')}</div><p class="it" style="font-size:26px;margin:20px 0 16px">${s[1]}</p><div class="ck3">${li('Eat more',s[2])}${li('Eat less',s[3])}</div><p class="soft" style="margin-top:16px">No single one is proven to be the best. The best one is the one you can still follow next month.</p></section>`;
+}
+A2.sty=b=>{setP({style:b.dataset.v});kPage=0;render()};
+/* ================= WHEN THE SCALE DOES NOT MOVE ================= */
+const why0=()=>{const h=P().h,i=h.includes('ir'),c=h.includes('pcos');return{p:[i||c?'My insulin works better. Losing even 5% of my weight can help.':'Losing even 5% of my weight helps my blood sugar and blood pressure.',...(c?['My cycles can become more regular.']:[]),'More energy, and better sleep.','My knees and back carry less.','I kept a promise to myself.'],n:[i||c?'Insulin resistance can get worse, and type 2 diabetes becomes more likely.':'The risk of type 2 diabetes and high blood pressure goes up.','Tiredness and cravings stay.','What I already did gets lost, and I start again from zero.','Another year with the same plan on my mind.']}};
+const whyOf=()=>{const v=doc('reasons'),d=why0();return{p:v?.p?.length?v.p:d.p,n:v?.n?.length?v.n:d.n}};
+const whyHtml=()=>{const w=whyOf(),li=(t,l)=>`<div><h3 style="margin-bottom:8px">${t}</h3><ul class="list">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;return`<div class="ck3" style="margin-top:16px;row-gap:20px">${li('If I keep going',w.p)}${li('If I stop now',w.n)}</div>`};
+const whyCard=()=>`<section class="c s12" id="why"><div class="sp"><h2>Why I keep going</h2><button class="ib t" data-a="why" aria-label="Edit my reasons">${ic('edit')}</button></div>${whyHtml()}</section>`;
+/* only what the log really says about the last seven days */
+function weekFacts(k){
+  const p=P(),c=calc(p),ks=[...Array(7)].map((_,i)=>add(k,i-7)).filter(x=>x>=p.start),o=[];if(!ks.length)return o;
+  const fd=ks.filter(x=>eaten(x).n),av=fd.length?fd.reduce((a,x)=>a+eaten(x).k,0)/fd.length:0;
+  if(fd.length<ks.length)o.push(`Food was logged on ${fd.length} of ${ks.length} days. What isn't logged can't be checked.`);if(fd.length>1&&av>c.kcal*1.05)o.push(`You averaged ${num(av)} kcal on the days you logged. Your target is ${num(c.kcal)}.`);if(fd.length>1&&av<c.floor)o.push(`You averaged ${num(av)} kcal. If that is everything you ate, it is too little. Eat up to your target.`);
+  const sd=ks.filter(x=>day(x).v?.steps!=null),sa=sd.length?sd.reduce((a,x)=>a+ +day(x).v.steps,0)/sd.length:0;if(sd.length>1&&sa<stepsOn(p,k)*.9)o.push(`You walked ${num(sa)} steps a day. Your goal is ${num(stepsOn(p,k))}.`);
+  const sl=ks.reduce((a,x)=>a+(+day(x).jk?.sugar||0)+(+day(x).jk?.junk||0),0);if(sl)o.push(`Sugar or junk: ${sl} ${sl===1?'time':'times'}.`);
+  if(!o.length&&fd.length===ks.length)o.push('Your log looks right. Your body is holding water. Keep going, and look again next week.');return o;
+}
+function noLoss(k,kg,pw){
+  const wk=weighIns().filter(x=>x[0]<=add(k,-6)).at(-1),up=kg-pw[1],f=weekFacts(k),t=P().tone==='tough';
+  openSheet(shead('You did not lose weight this time',`${dec(kg)} kg. ${up>=.1?dec(up)+' kg more than':'The same as'} on ${nice(pw[0])}.${wk&&wk[0]!==pw[0]?` Since ${nice(wk[0])}: ${kg<wk[1]-.05?dec(wk[1]-kg)+' kg down':kg>wk[1]+.05?dec(kg-wk[1])+' kg up':'no change'}.`:''}`)+`<p class="it" style="font-size:27px;margin:16px 0 6px">${t?'One number is not the truth about you. Your log is.':'One number is only one day.'}</p><p>Salt, your period or a late meal can move the scale by a kilo or two. Compare weeks, not days.</p>${f.length?`<h3 style="margin:18px 0 8px">What your log says</h3><ul class="list">${f.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${whyHtml()}<p class="soft" style="margin-top:16px">Don't eat less to make up for it. Do today as planned.</p><button class="b p" data-a="shut" style="width:100%;margin-top:18px">I keep going</button>`);
+}
+/* ================= MAKEUP ================= */
+const MK0=['Wash your face and pat it dry','Light moisturiser, a thin layer','Sunscreen, then wait 5 minutes','Colour corrector, only on dark areas','Concealer, tapped on, not rubbed','Press with a tissue where you get shiny','Blush, a little, blended up','Fill your eyebrows with short strokes','Lipstick','Setting spray, from an arm away'];
+const mkL=()=>doc('makeup')?.l||MK0;
+const makeupCard=()=>`<section class="c s12" id="makeup"><div class="sp"><h2>My makeup routine</h2><button class="b g s" data-a="mkedit">${ic('edit')}Change</button></div><p class="soft" style="margin:8px 0 14px">About 10 minutes, made for oily skin.</p><ol class="mks">${mkL().map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="soft" style="margin-top:14px">At night, take it all off first. Wash twice, then do your evening skincare. Never sleep in it.</p></section>`;
+const linesOf=(t,n=20)=>t.split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean).slice(0,n);
+Object.assign(A2,{
+  why(){const w=whyOf();form('Why I keep going',[{n:'p',l:'If I keep going, one on each line',type:'area',v:w.p.join('\n'),a:{maxlength:1500}},{n:'n',l:'If I stop now, one on each line',type:'area',v:w.n.join('\n'),a:{maxlength:1500}}],v=>put('reasons',{p:linesOf(v.p),n:linesOf(v.n)}),{sub:'You see these each time the scale does not go down.'})},
+  mkedit(){form('My makeup routine',[{n:'l',l:'One step on each line',type:'area',v:mkL().join('\n'),a:{maxlength:3000}}],v=>{const l=linesOf(v.l);if(!l.length)return'Write at least one step.';put('makeup',{l})},{del:doc('makeup')&&(()=>put('makeup',{l:MK0})),delText:'Use the suggested steps'})},
+  ckmk(){go('life');$('#makeup').scrollIntoView()},gmeas(){A2.measure()}
+});
+
+/* ================= ME FIRST: true words, always there ================= */
+/* none of these depend on a number on the scale */
+const TRUE0=['You are a whole person today, not after the weight is gone.','What someone said about you tells you how they speak. It does not tell you what you are worth.','You are allowed to take up space, in a room and in a photo.','You can want to change your body and still be kind to it now.','Resting is not laziness. You are allowed to need things.','Saying no to someone is not being unkind to them.','You do not have to earn food, rest or respect.','Your worth was never up for a vote.','You can be proud of yourself before anyone else notices.','You have got through every hard day so far.','One bad day is one day. It is not who you are.','You would not let anyone speak to a friend like that. You are on that list too.'];
+const HAPPY0=['Sit in the sun with a drink for ten minutes','Play three songs I love, loudly','Call someone who is easy to talk to','Wear something I like, for nobody else','A slow shower, no phone','Walk somewhere pretty','Write down one good memory','Do nothing for ten minutes, on purpose'];
+const NOS=[['When I need time','“Let me check, and I’ll tell you tomorrow.”'],['When I can’t','“I can’t do that today.” No reason needed.'],['When I can do a little','“I can help for 20 minutes, then I have to go.”'],['When someone comments on my body','“Please don’t talk about my body.” Then change the subject, or leave.'],['When they push','Say the same sentence again, calmly. It is still an answer.']];
+const HARD=['Name it: “I am having the thought that I am not good enough.” It is a thought, not a fact.','Breathe out slowly, longer than you breathe in, five times.','Ask: would I say this to someone I love? Say to yourself what you would say to them.','Do one small thing: a glass of water, a wash, a short walk. The feeling gets smaller when you move.'];
+const selfD=()=>({t:[],h:null,...doc('self')}),happyL=()=>selfD().h||HAPPY0;
+/* things she really did, taken from the log only */
+function realTruths(){
+  const T=today(),o=[],d=day(T),n=dayKeys().filter(k=>k<=T&&(eaten(k).n||Object.keys(day(k).v||{}).length||Object.values(day(k).c||{}).some(Boolean))).length,wo=dayKeys().filter(k=>diff(k,T)<7&&k<=T&&day(k).c?.work).length,me=dayKeys().filter(k=>diff(k,T)<7&&k<=T&&day(k).me).length;
+  if(+d.v?.water>=1)o.push(`You drank ${dec(d.v.water,2)} litres of water today. That was you looking after you.`);if(wo)o.push(`You trained on ${wo} ${wo===1?'day':'days'} this week. Nobody did that for you.`);if(n>2)o.push(`You have shown up here on ${n} days. That is a fact.`);if(me)o.push(`You did something just for yourself on ${me} ${me===1?'day':'days'} this week.`);
+  for(const k of dayKeys().filter(k=>day(k).j?.w).slice(-5))o.push(`You wrote: “${day(k).j.w.trim().slice(0,120)}”`);return o;
+}
+let trI=0;
+const truthNow=()=>{const m=selfD().t,r=realTruths(),l=[],g=TRUE0,s=D(today()).getDate();for(let i=0;i<g.length;i++){l.push(g[(i+s)%g.length]);if(m.length)l.push(m[(i+s)%m.length]);if(r.length&&i<r.length*2)l.push(r[(i+s)%r.length])}return l[trI%l.length]};
+const truthStrip=()=>`<section class="c s12 truth"><p class="it">${esc(truthNow())}</p><div class="row"><button class="ib t" data-a="trn" aria-label="Another true line">${ic('sparkle')}</button>${view==='life'?'':`<button class="b g s" data-a="tome">${ic('heart')}Me first</button>`}</div></section>`;
+function selfCard(k){
+  const s=selfD(),me=day(k).me,h=happyL();
+  return`<section class="c s12" id="me"><div class="sp"><h2>Me first</h2>${ic('heart')}</div><p class="it" style="font-size:clamp(27px,6vw,36px);margin:12px 0 20px">I look after myself first. Then I have something real to give.</p>
+  <h3>One thing for me ${k===today()?'today':'on '+nice(k)}</h3><p class="soft" style="margin:4px 0 12px">Pick one and do it before you do a favour for anyone else.</p><div class="chips">${h.map(x=>`<button data-a="mepick" data-v="${esc(x)}" aria-pressed="${me===x}">${esc(x)}</button>`).join('')}<button data-a="mehap">${ic('edit')}Change this list</button></div>${me?'<p style="margin-top:12px"><b>Done for you, by you.</b></p>':''}
+  <h3 style="margin-top:28px">True things about me</h3><p class="soft" style="margin:4px 0 12px">Not about looks. Something you did, or how you treat people. They come back on every page.</p>${s.t.length?`<ul class="list" style="margin-bottom:14px">${s.t.map((x,i)=>`<li class="sp" style="gap:8px"><span>${esc(x)}</span><button class="ib" data-a="medel" data-v="${i}" aria-label="Delete ${esc(x)}">${ic('x')}</button></li>`).join('')}</ul>`:''}<button class="b p s" data-a="meadd" style="align-self:flex-start">${ic('plus')}Add something true</button>
+  <div class="ck3" style="margin-top:28px"><details><summary>How to say no, and put myself first</summary><ul class="list">${NOS.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul></details><details><summary>When a hard thought comes</summary><ul class="list">${HARD.map(x=>`<li>${x}</li>`).join('')}</ul></details><details><summary>How to get mentally stronger</summary><ul class="list"><li>Keep one small promise to yourself each day. Trust in yourself is built like that.</li><li>Sleep, food and movement come first. Everything feels harder without them.</li><li>Spend more time with people you feel calm around, and less with people who make you feel small.</li><li>Mute accounts that make you compare yourself.</li><li>Ask for help early. Strong people do.</li></ul></details></div>
+  <p class="soft" style="margin-top:20px">If you feel low on most days for two weeks, talk to a doctor or a counsellor. If you ever feel like hurting yourself, call your local emergency number or someone you trust right away.</p></section>`;
+}
+const setSelf=f=>{const s=clone(selfD());f(s);if(!s.h)delete s.h;put('self',s)};
+Object.assign(A2,{
+  trn(){trI++;$$('.truth .it').forEach(e=>e.textContent=truthNow())},tome(){go('life');$('#me').scrollIntoView()},
+  mepick(b){const v=b.dataset.v,on=day(logDay).me!==v;setDay(logDay,d=>{if(on)d.me=v;else delete d.me});render();if(on)toast('Good. That one was for you.')},
+  medel(b){setSelf(s=>s.t.splice(+b.dataset.v,1));render()},
+  meadd(){form('Something true about me',[{n:'t',l:'I am someone who…',type:'area',a:{maxlength:160,placeholder:'I keep trying, even after a hard week'}}],v=>{if(!v.t)return'Write one small true thing.';setSelf(s=>{s.t.unshift(v.t.slice(0,160));s.t=s.t.slice(0,40)})},{sub:'If nothing comes, ask: what did I do this week that was kind, hard or brave?'})},
+  mehap(){form('What makes me happy',[{n:'h',l:'One on each line',type:'area',v:happyL().join('\n'),a:{maxlength:2000}}],v=>{const l=linesOf(v.h);if(!l.length)return'Write at least one.';setSelf(s=>s.h=l)},{del:selfD().h&&(()=>setSelf(s=>s.h=null)),delText:'Use the suggested list'})}
+});
+
 /* ================= NAVIGATION, RENDER, EVENTS ================= */
 const NAV=[['today','Today'],['life','Life'],['food','Food'],['body','Body'],['train','Training'],['plan','Plan'],['wrap','Wrap']];
 function drawNav(){
@@ -1530,7 +1905,7 @@ function render(enter=false){
   const T=today(),p=P(),cp=T<p.start?p.start:T>planEnd(p)?planEnd(p):T;wkStart??=mon(cp);
   if(logDay>T)logDay=T;
   const y=scrollY,ae=document.activeElement,f=ae?.id,sel=ae?.selectionStart,sx=$('.sx')?.scrollLeft;
-  app.innerHTML=`<div class="grid">${{today:vToday,life:vLife,food:vFood,body:vBody,train:vTrain,plan:vPlan,wrap:vWrap}[view]()}</div>`;
+  app.innerHTML=`<div class="grid">${truthStrip()}${{today:vToday,life:vLife,food:vFood,body:vBody,train:vTrain,plan:vPlan,wrap:vWrap}[view]()}</div>`;
   app.classList.toggle('enter',enter);
   [...app.firstChild.children].forEach((e,i)=>e.style.setProperty('--i',i));
   mount(app,enter);drawNav();after(sx);
@@ -1551,7 +1926,7 @@ const A={
   gls(b){const n=+b.dataset.v*.25;setDay(logDay,d=>{const w=+d.v.water||0;d.v.water=Math.abs(w-n)<.01?n-.25:n;auto(d,logDay)});render()},
   numbers(){const v=day(logDay).v||{};form('Numbers for '+(logDay===today()?'today':nice(logDay)),[['kg','Weight, kg',25,400],['steps','Steps',0,100000],['water','Water, litres',0,10],['sleep','Sleep, hours',0,24]].map(x=>({n:x[0],l:x[1],type:'number',v:v[x[0]],a:{min:x[2],max:x[3]}})),o=>{
     for(const[a,n,x,y]of[['kg','Weight',25,400],['steps','Steps',0,100000],['water','Water',0,10],['sleep','Sleep',0,24]])if(o[a]!==''&&!(+o[a]>=x&&+o[a]<=y))return`${n} should be between ${num(x)} and ${num(y)}.`;
-    const pw=weighIns().filter(x=>x[0]<logDay).at(-1);if(pw&&+o.kg&&+o.kg<=pw[1]-.1)setTimeout(()=>toast(`${dec(pw[1]-o.kg)} kg down. `+pickLine('p',PRAISE)),350);else if(pw&&+o.kg>=pw[1]+.2&&+o.kg!==+v.kg)setTimeout(()=>toast(`${dec(o.kg-pw[1])} kg up. Salt, your period or a late meal can do that. Compare weeks, not days.`),350);setDay(logDay,d=>{for(const a in o)if(o[a]==='')delete d.v[a];else d.v[a]=a==='steps'?Math.round(o[a]):+o[a];auto(d,logDay)})},{sub:'Leave anything blank that you did not measure.'})},
+    const pw=weighIns().filter(x=>x[0]<logDay).at(-1);if(pw&&+o.kg&&+o.kg<=pw[1]-.1)setTimeout(()=>toast(`${dec(pw[1]-o.kg)} kg down. `+pickLine('p',PRAISE)),350);else if(pw&&+o.kg&&+o.kg!==+v.kg){const kk=logDay,kg=+o.kg;setTimeout(()=>noLoss(kk,kg,pw),350)}setDay(logDay,d=>{for(const a in o)if(o[a]==='')delete d.v[a];else d.v[a]=a==='steps'?Math.round(o[a]):+o[a];auto(d,logDay)})},{sub:'Leave anything blank that you did not measure.'})},
   task(b){const k=b.dataset.k,x=(day(k).extra||[]).find(a=>a.id===b.dataset.v);form(x?'Edit task':'New task',[{n:'t',l:'What needs doing?',v:x?.t,a:{maxlength:60,placeholder:'Call the bank'}},{n:'m',l:'Time needed, minutes',type:'number',v:x?.m,a:{min:1,max:720,placeholder:'15'}}],v=>{if(!v.t)return'Write the task first.';if(v.m!==''&&!(+v.m>0&&+v.m<=720))return'Minutes should be between 1 and 720.';const m=v.m===''?undefined:Math.round(v.m);setDay(k,d=>{d.extra??=[];const y=d.extra.find(a=>a.id===x?.id);if(y){y.t=v.t;y.m=m}else d.extra.push({id:uidn('x'),t:v.t,m})})},{sub:k===today()?'':long(k),del:x&&(()=>setDay(k,d=>{d.extra=d.extra.filter(a=>a.id!==x.id);delete d.c[x.id]}))})},
   goal(){const g=day(logDay).goal;form(g?'Edit goal':"Today's goal",[{n:'t',l:'What are you counting?',v:g?.t,a:{maxlength:50,placeholder:'Read my book'}},{n:'of',l:'How many?',type:'number',v:g?.of,a:{min:1,placeholder:'30'}},{n:'u',l:'Of what?',v:g?.u,a:{maxlength:14,placeholder:'pages'}},...(g?[{n:'n',l:'Done so far',type:'number',v:g.n}]:[])],v=>{if(!v.t)return'Name your goal.';if(!(+v.of>0&&+v.of<1e6))return'Enter a number above zero.';setDay(logDay,d=>d.goal={t:v.t,of:+v.of,u:v.u,n:cl(+v.n,0,1e6)})},{del:g&&(()=>setDay(logDay,d=>delete d.goal))})},
   gstep(b){setDay(logDay,d=>d.goal.n=cl(d.goal.n+gStep(d.goal)*b.dataset.v,0,1e6));render()},
